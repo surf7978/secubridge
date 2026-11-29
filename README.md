@@ -4,6 +4,10 @@
 
 [공개 포트폴리오와 평가](https://surf7978--secubridge.us-east.modal.run/portfolio) · [워크플로우 체험](https://surf7978--secubridge.us-east.modal.run/demo)
 
+## 팀 프로젝트 소스
+
+[FastAPI와 LangGraph](backend), [업무·계정 프런트엔드](frontend), [DB 마이그레이션](supabase/migrations), [문서 전처리](data/build_chunks.py), [평가 도구](evals), [테스트](tests), [배포 스크립트](scripts)를 포함합니다. 팀의 CI 설정은 `ci-templates/`에서 확인할 수 있습니다. [팀 프로젝트 이력](docs/TEAM_PROJECT_HISTORY.md)
+
 ## 담당 업무
 
 윤태현은 FastAPI와 LangGraph를 연결해 조치안의 인용문을 원문과 대조하고, 검토자의 승인·반려 후 같은 실행을 재개하는 업무 흐름을 구현했습니다. 팀의 고정 검색 평가 50문항에서 실행 기록과 평가 점수 300개를 Langfuse에 연결했습니다.

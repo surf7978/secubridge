@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="secubridge-account-api" content="enabled"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8"><title>담당자 승인 · SecuBridge</title>
+  <script src="/demo/assets/theme.js?v=12"></script>
+  <link rel="stylesheet" href="/demo/assets/style.css?v=4"><link rel="stylesheet" href="/demo/assets/themes.css?v=1"><link rel="stylesheet" href="/demo/assets/brand.css?v=1"><link rel="stylesheet" href="/demo/assets/account.css?v=2"><link rel="stylesheet" href="/demo/assets/brand-refinement.css?v=1">
+  <link rel="stylesheet" href="/demo/assets/remediation-approval.css?v=5">
+  <script defer src="/demo/assets/account.js?v=3"></script><script defer src="/demo/assets/remediation-approval.js?v=3"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5v16M3 3c4 0 6 0 9 2 3-2 5-2 9-2v16c-4 0-6 0-9 2-3-2-5-2-9-2Z"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Z M14 3v6h5M8 13h8M8 17h5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.5A8.9 8.9 0 1 0 20.5 14Z"/></symbol>
+  </defs></svg>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="시큐브릿지 소개"><img class="brand-image approval-logo" src="/demo/assets/secubridge-logo.png" width="1536" height="1024" alt="SecuBridge 시큐브릿지" decoding="async"></a>
+    <div class="workspace"><span class="project-icon">P<span></span></span><div><strong>공공 SI 프로젝트</strong><small>개발보안 워크스페이스</small></div><span class="workspace-key">01</span></div>
+    <nav aria-label="주 메뉴"><span class="nav-label">WORKSPACE</span>
+      <a class="nav-item" href="/demo?view=overview"><svg><use href="#grid"/></svg><span>대시보드</span></a>
+      <a class="nav-item" href="/demo?view=findings"><svg><use href="#shield"/></svg><span>진단 지적사항</span></a>
+      <a class="nav-item" href="/demo?view=sources"><svg><use href="#book"/></svg><span>근거 라이브러리</span></a>
+      <a class="nav-item" href="/demo?view=reports"><svg><use href="#file"/></svg><span>조치결과서</span></a>
+      <a class="nav-item" href="/demo?view=workflow"><svg><use href="#code"/></svg><span>조치 작업 공간</span></a>
+      <a class="nav-item approval-link active" href="/approval" aria-current="page"><svg><use href="#check"/></svg><span>담당자 승인</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="guide-card"><span class="guide-kicker">REVIEW WORKSPACE</span><strong>근거와 기록을<br>확인하고 결정하세요.</strong><p>검토 권한과 프로젝트 범위는<br>승인 서버에서 확인합니다.</p><a href="/demo?view=workflow">조치 작업 공간 <span>↗</span></a></div>
+      <div class="profile"><span class="avatar" id="sidebar-profile-avatar">U</span><div><strong id="sidebar-profile-name">계정 확인 중</strong><small id="sidebar-profile-role">로그인 사용자</small></div><span class="profile-dot"></span></div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div class="breadcrumb"><svg><use href="#grid"/></svg><span>공공 SI 프로젝트</span><svg class="crumb-chevron"><use href="#chevron"/></svg><b>담당자 승인</b></div>
+      <div class="topbar-right"><div class="theme-control" role="group" aria-label="화면 모드"><button type="button" data-theme-choice="light" aria-label="라이트 모드" aria-pressed="true" title="라이트 모드"><svg><use href="#sun"/></svg><span>라이트</span></button><button type="button" data-theme-choice="dark" aria-label="다크 모드" aria-pressed="false" title="다크 모드"><svg><use href="#moon"/></svg><span>다크</span></button></div><span class="demo-pill"><i></i> Demo workspace</span><span class="header-divider"></span><a href="/" class="help-link" aria-label="시큐브릿지 소개">?</a>
+        <div class="account-guest" id="account-guest"><a data-account-link="login" href="/login">로그인</a><a class="account-signup" data-account-link="signup" href="/signup">회원가입</a></div>
+        <details class="account-menu" id="account-menu" hidden><summary aria-label="내 계정 메뉴"><span class="header-avatar" id="account-avatar">U</span><span class="account-caret" aria-hidden="true">⌄</span></summary><div class="account-popover"><div class="account-identity"><strong id="account-display-name"></strong><small id="account-display-email"></small></div><a id="account-admin-link" href="/admin" hidden>관리자 권한 관리</a><a id="account-profile-link" data-account-link="account" href="/account">내 계정</a><a id="account-logout" href="/signout-with-chatgpt?return_to=%2Fapproval" target="_top">로그아웃</a></div></details>
+      </div>
+    </header>
+    <main class="approval-main">
+      <div class="page-heading approval-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HUMAN APPROVAL <span class="project-version">/ REVIEW</span></div><h1>초안을 확인하고 결정을 기록하세요<span class="title-dot">.</span></h1><p>조치 요청과 근거를 확인하고, 검토 결과를 백엔드에 기록합니다.</p></div><a class="secondary approval-back" href="/demo?view=workflow">조치 작업 공간 <span>↗</span></a></div>
+      <section class="approval-access-note" role="note"><strong>권한 안내</strong><span>사이트 로그인과 별도로 FastAPI 검토자 Bearer JWT가 필요합니다. 프로젝트 권한과 승인 상태는 서버가 확인합니다. JWT는 이 화면에서만 메모리에 두며 저장하지 않습니다.</span></section>
+      <section class="approval-card" aria-labelledby="request-title">
+        <div class="card-heading"><span>01 / REQUEST</span><h2 id="request-title">지적사항 제출</h2><span class="status">초안 요청</span></div>
+        <form id="remediation-form">
+          <label>검토자 Bearer 토큰<input id="reviewer-token" type="password" autocomplete="new-password" spellcheck="false" required placeholder="프로젝트 검토자 JWT"><small class="field-help">서버가 검토자 역할과 프로젝트 접근 권한을 검사합니다.</small></label>
+          <label>프로젝트 ID<input id="project-id" required maxlength="128" autocomplete="off" placeholder="검토 대상 프로젝트 ID"></label>
+          <label>작업 종류<select id="task"><option value="fix_plan">수정안 검토</option><option value="map_standard">공식 기준 매핑</option><option value="recheck_items">재검사 항목 정리</option></select></label>
+          <label>지적사항<textarea id="finding" required maxlength="4000" rows="4" placeholder="검토가 필요한 지적사항을 입력하세요."></textarea></label>
+          <label>관련 코드<textarea id="code" maxlength="8000" rows="5" placeholder="코드 분석이 필요한 경우 관련 코드만 입력하세요."></textarea></label>
+          <label class="check-row"><input id="code-required" type="checkbox"> 코드 분석 필수</label>
+          <button class="primary" id="submit-remediation" type="submit">조치 초안 요청 <span aria-hidden="true">→</span></button>
+        </form>
+        <details class="import-pending"><summary>기존 pending_approval 결과로 검토 시작</summary><div class="import-content"><label>Remediation API 응답 JSON<textarea id="pending-json" rows="4" spellcheck="false" placeholder='{"status":"pending_approval","execution_id":"…","draft_id":"…"}'></textarea></label><button id="load-pending" class="secondary" type="button">대기 결과 불러오기</button></div></details>
+        <p class="privacy-note">이 화면은 요청 본문이나 토큰을 저장하지 않습니다. 사용자 입력은 서버 검증 후 처리되며, 승인·반려 결과는 백엔드 기록을 따릅니다.</p>
+      </section>
+      <section id="result" class="approval-card result-card" hidden aria-live="polite" aria-labelledby="result-title"><div class="card-heading"><span>02 / REVIEW</span><h2 id="result-title">초안 검토</h2><span id="result-status" class="status"></span></div><div id="result-meta" class="result-meta"></div><div id="workflow-diagnostics" class="workflow-diagnostics" aria-label="Supervisor 및 G4 실행 상태" hidden></div><div id="claims" class="claims"></div><p id="decision-note" class="decision-note"></p><div id="decision-actions" class="decision-actions" hidden><button id="reject" class="secondary" type="button">반려</button><button id="approve" class="primary" type="button">승인</button></div></section>
+      <p id="message" role="status" aria-live="polite" class="message"></p>
+      <footer class="approval-footer"><span>SecuBridge<span>.</span> · 근거를 잇고, 보안을 기록하다.</span><a href="/demo">대시보드</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SecuBridge · 로그인 결합 시안</title><style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c10;color:#eef1f7;font-family:system-ui,'Malgun Gothic',sans-serif}
+.layout{min-height:100vh;display:grid;grid-template-columns:42% 58%}
+.story{padding:30px clamp(28px,4vw,72px);background:radial-gradient(ellipse at 10% 65%,#28324d60,transparent 70%),#171e2c;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+.logo{width:135px}
+.content{max-width:510px}
+.eyebrow{font-size:10px;letter-spacing:.17em;color:#a5b7d3}
+.content h1{font-size:clamp(28px,2.4vw,40px);line-height:1.4;letter-spacing:-.06em;margin:20px 0}
+.content>p{font-size:14px;color:#bbc8dc;line-height:1.9}
+.bridge{margin-top:42px}
+.bridge-head{display:flex;justify-content:space-between;color:#a4b4d0;font-size:10px}
+.cards{display:flex;gap:13px;align-items:center;margin-top:34px;position:relative}
+.cards:before{content:'';position:absolute;left:10%;right:10%;top:50%;height:2px;background:linear-gradient(90deg,#65d5ed,#a17ce8);z-index:0}
+.card{position:relative;width:33%;height:145px;border:1px solid #687ba1;border-radius:10px;background:linear-gradient(145deg,#283651,#1b2639);padding:13px;color:#dbe7f7;box-shadow:0 15px 28px #05091555;transform:rotate(-3deg);transition:.25s}
+.card:nth-child(2){transform:translateY(-14px) rotate(3deg)}
+.card:nth-child(3){transform:rotate(6deg)}
+.card.selected{border-color:#bfcbff;box-shadow:0 0 25px #7ca7ff24}
+.card small{font-size:10px;color:#b3c5de}
+.card strong{display:block;margin:14px 0;font-size:17px}
+.line{display:block;width:82%;height:3px;background:#7d90b4;border-radius:5px;margin:6px 0}
+.line:nth-of-type(2){width:65%;opacity:.7}
+.line:nth-of-type(3){width:48%;opacity:.45}
+.card p{font-size:10px;color:#b5c5dc;line-height:1.5;margin-top:15px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:25px}
+.choices button{background:#222e44;color:#cbd7eb;border:1px solid #52698b;border-radius:7px;padding:11px;text-align:left;font-size:12px;cursor:pointer}
+.choices button.active{background:#384866;border-color:#a3b7e3;color:white}
+.detail{margin-top:22px;color:#dce7f5;font-size:14px}
+.detail small{display:block;color:#a7bbda;font-size:10px;letter-spacing:.1em;margin-bottom:10px}
+.detail p{color:#b8c8dd;font-size:12px}
+.bottom{font-size:11px;color:#a0b2d0}
+.main{position:relative;padding:25px 8%;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;color:#b4bdcc;font-size:12px}
+.theme{border:1px solid #454954;padding:7px 12px;border-radius:6px;color:#d8dce4}
+.login{width:min(410px,100%);margin:auto}
+.login-label{font-size:10px;color:#abb9cd;letter-spacing:.17em}
+.login h2{font-size:32px;margin:15px 0}
+.description{font-size:14px;color:#bdc7d6;line-height:1.8;margin-bottom:26px}
+.auth-form{display:grid;gap:13px}
+.auth-form>label{font-size:12px;color:#d8dde6;display:grid;gap:7px}
+.auth-form input:not([type=checkbox]){width:100%;height:46px;border:1px solid #555b68;border-radius:7px;padding:0 13px;background:#15171c;color:white;font:14px inherit}
+.auth-form input::placeholder{color:#a4acb8}
+.checks{display:flex;gap:20px;font-size:12px;color:#c4cad5}
+.checks label{display:flex;align-items:center;gap:6px}
+.checks input{accent-color:#a3adc4;width:15px;height:15px}
+.provider{width:100%;height:49px;display:flex;justify-content:space-between;align-items:center;padding:0 17px;background:#43464f;color:white;border:1px solid #747986;border-radius:7px;font-weight:700;cursor:pointer}
+.provider:hover{background:#565962}
+.auth-links{display:flex;justify-content:center;gap:9px;color:#9fa9b6;font-size:12px}
+.auth-links button,.back-login{background:none;border:0;color:#dce3ee;cursor:pointer}
+.divider{display:flex;align-items:center;gap:12px;color:#aeb9c8;font-size:11px}
+.divider:before,.divider:after{content:'';height:1px;background:#ffffff29;flex:1}
+.socials{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.socials button{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1d1e23;color:#f3f3f5;border:1px solid #454750;border-radius:6px;cursor:pointer}
+.socials button:hover{background:#2b2c32}
+.social-icon{font:800 16px Arial}
+.naver-icon{color:#03c75a}
+.google-icon{background:conic-gradient(#4285f4 0 25%,#34a853 25% 43%,#fbbc05 43% 65%,#ea4335 65% 82%,#4285f4 82%);background-clip:text;color:transparent}
+.preview-note,.notice{font-size:11px;color:#b8c6d6;line-height:1.6}
+.notice{color:#e6c99c;min-height:24px;margin-top:12px}
+.signup-title{display:flex;justify-content:space-between;font-weight:700}
+.id-row{display:flex;gap:7px}
+.id-row button{white-space:nowrap;border:1px solid #626873;background:#242832;color:white;border-radius:6px;padding:0 10px;cursor:pointer}
+.footer{font-size:11px;color:#a5aab5;text-align:center}
+button:focus-visible,input:focus-visible{outline:2px solid #c5d8ff;outline-offset:2px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}
+.story{min-height:0;padding:20px 24px 30px}
+.logo{width:100px}
+.content h1{font-size:27px}
+.bridge{margin-top:22px}
+.cards{margin-top:22px}
+.card{height:110px}
+.card p{display:none}
+.bottom{display:none}
+.main{padding:25px 24px 40px}
+.login{margin:45px auto}
+.footer{margin-top:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}
+}
+
+.layout{grid-template-columns:1fr 1fr}
+.provider{position:relative;justify-content:center}
+.provider span{position:absolute;right:17px}
+.card{height:auto;min-height:168px;display:flex;flex-direction:column;overflow:hidden}
+.card p{margin:10px 0 0;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.card strong{margin:10px 0}
+.line{flex:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}
+.card{min-height:110px}
+.card p{display:none}
+}
+
+/* 체크 항목 균형과 기록 카드 시각 개선 */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%;margin:3px 0 5px}
+.checks label{justify-content:center;white-space:nowrap;color:#d5dae3}
+.checks input{appearance:none;width:16px;height:16px;margin:0;border:1px solid #8d95a5;border-radius:4px;background:#181b20;display:grid;place-content:center}
+.checks input:checked{background:#aebdd4;border-color:#aebdd4}
+.checks input:checked:after{content:'';width:7px;height:4px;border-left:2px solid #151922;border-bottom:2px solid #151922;transform:rotate(-45deg) translateY(-1px)}
+
+.cards{gap:14px}
+.cards:before{background:linear-gradient(90deg,#76c8cf,#b9a8e4,#e8bd91);opacity:.75}
+.card{border-radius:13px;min-height:178px;background:linear-gradient(155deg,#283b49,#1b2936);border-color:#78b7b97a;box-shadow:0 16px 34px #05091560,inset 0 1px #ffffff17}
+.card:nth-child(2){background:linear-gradient(155deg,#343247,#24243a);border-color:#aa9bd07d}
+.card:nth-child(3){background:linear-gradient(155deg,#3b3431,#2a292e);border-color:#c4a48980}
+.card.selected{border-color:#cae8e4;box-shadow:0 15px 35px #03070d70,0 0 25px #9dded020,inset 0 1px #ffffff22}
+.card:nth-child(2).selected{border-color:#dfd1ff;box-shadow:0 15px 35px #03070d70,0 0 25px #b8a0ff20}
+.card:nth-child(3).selected{border-color:#f3d8bc;box-shadow:0 15px 35px #03070d70,0 0 25px #e8b88c20}
+.card small{color:#b8d8d7;letter-spacing:.08em}
+.card:nth-child(2) small{color:#d3c9eb}
+.card:nth-child(3) small{color:#e6cdb7}
+.card strong{color:#f2f5fa}
+.card p{color:#c7d3df}
+.card .line{background:#a2c4c9}
+.card:nth-child(2) .line{background:#b6a8d2}
+.card:nth-child(3) .line{background:#d1b29c}
+.choices button:nth-child(1).active{background:#344e54;border-color:#a6d3cf}
+.choices button:nth-child(2).active{background:#45405d;border-color:#cbb9ec}
+.choices button:nth-child(3).active{background:#57463c;border-color:#dec1a5}
+
+@media(max-width:800px){.card{min-height:110px}
+.checks{max-width:410px}
+}
+
+.theme{display:flex;gap:3px;padding:3px;background:#1c1e24}
+.theme button{border:0;border-radius:4px;background:transparent;color:#c5c9d2;padding:6px 10px;cursor:pointer;font-size:12px}
+.theme button[aria-pressed=true]{background:#40434b;color:#fff}
+body.light{background:#f5f6f8;color:#182230;color-scheme:light}
+.light .main{background:#f5f6f8}
+.light .top,.light .footer{color:#536174}
+.light .theme{background:#e8ebf0;border-color:#ccd3df}
+.light .theme button{color:#475467}
+.light .theme button[aria-pressed=true]{background:#fff;color:#1f2937;box-shadow:0 1px 4px #1c253321}
+.light .login-label{color:#52647d}
+.light .description{color:#475467}
+.light .auth-form>label,.light .checks label{color:#344054}
+.light .auth-form input:not([type=checkbox]){background:#fff;border-color:#c7ced8;color:#182230}
+.light .auth-form input::placeholder{color:#667085}
+.light .checks input{background:white;border-color:#828b9b}
+.light .checks input:checked{background:#475d83;border-color:#475d83}
+.light .checks input:checked:after{border-color:white}
+.light .provider{background:#34445a;color:#fff;border-color:#34445a}
+.light .provider:hover{background:#253449}
+.light .auth-links button,.light .back-login{color:#344054}
+.light .auth-links,.light .divider{color:#667085}
+.light .divider:before,.light .divider:after{background:#ccd2dc}
+.light .socials button{background:#fff;border-color:#c7ced8;color:#344054}
+.light .socials button:hover{background:#eceff4}
+.light .preview-note{color:#596779}
+.light .notice{color:#774c16}
+.light .id-row button{background:#e7ebf1;border-color:#c7ced8;color:#344054}
+.light .story{background:radial-gradient(ellipse at 10% 65%,#dce3ec,transparent 70%),#edf0f4;color:#182230}
+.light .eyebrow,.light .bridge-head,.light .bottom{color:#52647d}
+.light .content>p,.light .detail p{color:#475467}
+.light .detail{color:#182230}
+.light .detail small{color:#52647d}
+.light .card{box-shadow:0 12px 28px #17233a20}
+.light .choices button{background:#fff;border-color:#b6c3d0;color:#344054}
+.light .choices button.active{background:#e2e9f0;color:#182230}
+.light .story{background:radial-gradient(ellipse at 12% 65%,#e3d6c188,transparent 72%),#eee7dc;border-right:1px solid #d8cdbd}
+.light .eyebrow,.light .bridge-head,.light .bottom,.light .detail small{color:#665d51}
+.light .content>p,.light .detail p{color:#51483e}
+.light .detail{color:#25221e}
+.light .choices button{background:#fffcf7;border-color:#c8bba9;color:#342e27}
+.light .choices button:nth-child(1).active{background:#dce9e1;border-color:#87aa9a;color:#233d32}
+.light .choices button:nth-child(2).active{background:#ebe3f1;border-color:#ac9cbd;color:#453751}
+.light .choices button:nth-child(3).active{background:#f1e3d3;border-color:#c4a688;color:#493829}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;color:#c3cede}
+.content>p{font-size:15px;color:#d0d9e6}
+.bridge-head{font-size:11px;color:#c0cce0}
+.detail small,.bottom{font-size:11px;color:#bdcbe0}
+.detail p{font-size:13px;color:#c5d2e3}
+.light .eyebrow,.light .bridge-head,.light .detail small,.light .bottom{color:#514a40}
+.light .content>p,.light .detail p{color:#3f3932}
+.id-feedback{font-size:12px;line-height:1.4}
+.id-feedback:empty{display:none}
+.id-feedback.error{color:#ff9292}
+.id-feedback.success{color:#82d9a5}
+.light .id-feedback.error{color:#b42318}
+.light .id-feedback.success{color:#067647}
+.email-row{display:flex;align-items:center;gap:8px}
+.email-row input{min-width:0;flex:1}
+.email-row>span{color:#cbd2dc;font-weight:600}
+.password-feedback{font-size:12px;line-height:1.4}
+.password-feedback:empty{display:none}
+.password-feedback.error{color:#ff9292}
+.password-feedback.success{color:#82d9a5}
+.light .password-feedback.error{color:#b42318}
+.light .password-feedback.success{color:#067647}
+.light .email-row>span{color:#475467}
+.email-row select{min-width:0;flex:1;height:46px;border:1px solid #555b68;border-radius:7px;padding:0 8px;background:#15171c;color:#eef1f7;font-size:12px}
+.email-row input[name=email-local]{flex:1}
+.email-row input[name=email-domain]{flex:1}
+.email-row input[readonly]{color:#c6cfdb}
+.light .email-row select{background:#fff;border-color:#c7ced8;color:#344054}
+.light .email-row input[readonly]{color:#344054}
+@media(max-width:450px){.email-row{flex-wrap:wrap}
+.email-row input[name=email-local]{flex:1 1 38%}
+.email-row input[name=email-domain]{flex:1 1 42%}
+.email-row select{flex:1 1 100%}
+}
+.email-row{flex-wrap:nowrap}
+.email-row input[name=email-local]{flex:1;min-width:0}
+.domain-combobox{position:relative;display:flex;flex:1;min-width:0}
+.domain-combobox input[name=email-domain]{width:100%;padding-right:36px}
+.domain-toggle{position:absolute;right:0;top:0;width:38px;height:46px;border:0;background:transparent;color:#d7dfeb;font-size:16px;cursor:pointer}
+.domain-options{position:absolute;z-index:20;top:calc(100% + 4px);left:0;right:0;list-style:none;margin:0;padding:4px;border:1px solid #626a78;border-radius:7px;background:#1a1d23;box-shadow:0 12px 25px #0005;max-height:180px;overflow:auto}
+.domain-options[hidden]{display:none}
+.domain-options li{padding:9px 11px;color:#ecf0f7;font-size:12px;cursor:pointer}
+.domain-options li:hover,.domain-options li[aria-selected=true]{background:#353b47;border-radius:4px}
+.light .domain-toggle{color:#475467}
+.light .domain-options{background:#fff;border-color:#c7ced8}
+.light .domain-options li{color:#344054}
+.light .domain-options li:hover,.light .domain-options li[aria-selected=true]{background:#e9edf3}
+@media(max-width:450px){.email-row{flex-wrap:nowrap}
+.email-row input[name=email-local],.domain-combobox{flex:1 1 0}
+}
+.verify-preview{display:grid;gap:12px}
+.verify-preview h3{font-size:23px;margin:0}
+.verify-preview p{font-size:13px;line-height:1.7;color:#c3cbd8;margin:0}
+.verify-preview [data-verify]{position:relative;display:grid;gap:7px;text-align:left;padding:16px 44px 16px 15px;border:1px solid #545a66;border-radius:8px;background:#1b1d23;color:#f2f4f8;cursor:pointer}
+.verify-preview [data-verify]:hover{background:#282b33}
+.verify-preview [data-verify] small{color:#b8c2d0}
+.verify-preview [data-verify] span{position:absolute;right:17px;top:22px}
+.verify-preview .back-signup{justify-self:start;border:0;background:none;color:#cbd7e6;padding:4px 0;cursor:pointer}
+.verify-result{font-size:12px;line-height:1.5;color:#f0d3a7}
+.light .verify-preview p{color:#475467}
+.light .verify-preview [data-verify]{background:#fff;color:#182230;border-color:#c7ced8}
+.light .verify-preview [data-verify]:hover{background:#eef1f5}
+.light .verify-preview [data-verify] small{color:#536174}
+.light .verify-preview .back-signup{color:#344054}
+.light .verify-result{color:#774c16}
+.recovery{display:grid;gap:13px}
+.recovery-top{display:flex;justify-content:space-between;align-items:center}
+.recovery-back{background:none;border:0;color:#cbd7e6;font-size:11px;cursor:pointer}
+.recovery-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #565c67}
+.recovery-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px;color:#bfc7d3;cursor:pointer}
+.recovery-tabs button[aria-pressed=true]{border-color:#d4deed;color:#fff;font-weight:700}
+.recovery h3{font-size:21px;margin:5px 0 0}
+.recovery p{font-size:13px;color:#c3cbd8;line-height:1.7;margin:0}
+.recovery-label{display:grid;gap:7px;color:#d8dde6;font-size:12px}
+.recovery-label input{height:46px;border:1px solid #555b68;border-radius:7px;padding:0 13px;background:#15171c;color:white}
+.recovery-methods{display:grid;gap:9px}
+.recovery-methods button{position:relative;display:grid;gap:6px;text-align:left;padding:15px 44px 15px 15px;border:1px solid #545a66;border-radius:8px;background:#1b1d23;color:#f2f4f8;cursor:pointer}
+.recovery-methods button:hover{background:#282b33}
+.recovery-methods small{color:#b8c2d0}
+.recovery-methods span{position:absolute;right:17px;top:21px}
+.recovery-result{font-size:12px;color:#f0d3a7;line-height:1.5}
+.light .recovery-back,.light .recovery-label{color:#344054}
+.light .recovery-tabs{border-color:#c7ced8}
+.light .recovery-tabs button{color:#536174}
+.light .recovery-tabs button[aria-pressed=true]{border-color:#34445a;color:#182230}
+.light .recovery p{color:#475467}
+.light .recovery-label input,.light .recovery-methods button{background:#fff;color:#182230;border-color:#c7ced8}
+.light .recovery-methods button:hover{background:#eef1f5}
+.light .recovery-methods small{color:#536174}
+.light .recovery-result{color:#774c16}
+.recovery-back{font-size:13px;font-weight:600;padding:6px 0}
+.recovery-back:hover{text-decoration:underline;text-underline-offset:3px}
+</style></head><body><div class="layout"><aside class="story"><img class="logo" src="../../../backend/ui/secubridge-logo.png" alt="SecuBridge"><div class="content"><div class="eyebrow">A LITTLE CLARITY. A BETTER FLOW.</div><h1>흩어진 기록이,<br>하나의 흐름이 되는 곳.</h1><p>근거를 잇고, 변화를 기록하고, 함께 검토해요.</p><div class="bridge"><div class="bridge-head"><span>THE CONNECTED WORKSPACE</span><span>직접 선택해 보세요 ↙</span></div><div class="cards"><div class="card selected"><small>01</small><strong>근거</strong><i class="line"></i><i class="line"></i><i class="line"></i><p>공식 기준<br>항목 · 판본 · 출처</p></div><div class="card"><small>02</small><strong>수정</strong><i class="line"></i><i class="line"></i><i class="line"></i><p>수정 전 · 수정 후<br>조건 · 변경 이유</p></div><div class="card"><small>03</small><strong>검토</strong><i class="line"></i><i class="line"></i><i class="line"></i><p>검사 · 증빙 · 승인<br>검토 가능한 기록</p></div></div><div class="choices"><button class="active" data-choice="0">01　근거　↗</button><button data-choice="1">02　수정　↗</button><button data-choice="2">03　검토　↗</button></div><div class="detail"><small id="detail-label">01 / EVIDENCE</small><strong id="detail-title">출처에서 시작하는 확인.</strong><p id="detail-copy">어떤 기준에서 출발했는지, 근거를 따라 확인해요.</p></div></div></div><div class="bottom">●　SecuBridge · 연결에서 시작하는 보안</div></aside><main class="main"><div class="top"><span>← 작업 공간 둘러보기</span><div class="theme" role="group" aria-label="화면 모드"><button type="button" data-theme="light" aria-pressed="false">라이트</button><button type="button" data-theme="dark" aria-pressed="true">다크</button></div></div><div class="login"><span class="login-label">YOUR SECUBRIDGE ACCOUNT</span><p class="description">계정으로 로그인하고 작업을 이어가세요.</p><div class="form"><div class="auth"></div><div class="notice" aria-live="polite"></div></div></div><div class="footer">SecuBridge · 근거를 잇고, 보안을 기록하다.</div></main></div><script>const loginMarkup = `<form class="auth-form" novalidate><label>아이디<input name="username" autocomplete="username" placeholder="아이디를 입력하세요"></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요"></label><div class="checks"><label><input type="checkbox" name="remember"> 아이디 저장</label><label><input type="checkbox" name="keep"> 로그인 유지</label></div><button class="provider" type="submit">로그인 <span>→</span></button><div class="auth-links"><button type="button" class="switch-signup">회원가입</button><span>·</span><button type="button" class="mock-help">아이디 / 비밀번호 찾기</button></div><div class="divider"><span>또는</span></div><div class="socials"><button type="button" class="google"><span class="social-icon google-icon" aria-hidden="true">G</span>Google로 계속하기</button><button type="button" class="naver"><span class="social-icon naver-icon" aria-hidden="true">N</span>네이버로 계속하기</button></div><p class="preview-note">화면 시안 · 계정 인증은 연결되지 않았습니다.</p></form>`;
+const signupMarkup = `<form class="auth-form signup-form" novalidate><div class="signup-title">회원가입 <button type="button" class="back-login">로그인으로 돌아가기</button></div><label>아이디<div class="id-row"><input name="new-id" autocomplete="username" placeholder="사용할 아이디"><button type="button" class="check-id">중복 확인</button></div><span class="id-feedback" aria-live="polite"></span></label><label>비밀번호<input name="new-password" type="password" autocomplete="new-password" placeholder="비밀번호를 입력하세요"></label><label>비밀번호 확인<input name="confirm-password" type="password" autocomplete="new-password" placeholder="비밀번호를 다시 입력하세요"><span class="password-feedback" aria-live="polite"></span></label><label>이메일<div class="email-row"><input name="email-local" autocomplete="email" placeholder="이메일 아이디" aria-label="이메일 아이디"><span aria-hidden="true">@</span><div class="domain-combobox"><input name="email-domain" placeholder="직접 입력 또는 선택" aria-label="이메일 주소" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="domain-options"><button type="button" class="domain-toggle" aria-label="이메일 주소 목록 열기" aria-expanded="false">▾</button><ul class="domain-options" id="domain-options" role="listbox" hidden></ul></div></div></label><button class="provider" type="submit">가입하기 <span>→</span></button><div class="divider"><span>또는 간편 가입</span></div><div class="socials"><button type="button" class="google"><span class="social-icon google-icon" aria-hidden="true">G</span>Google로 가입</button><button type="button" class="naver"><span class="social-icon naver-icon" aria-hidden="true">N</span>네이버로 가입</button></div><p class="preview-note">화면 시안 · 중복 확인은 예시이며 실제 가입은 연결되지 않았습니다.</p></form>`;
+function mountAuth(container, signup=false){container.innerHTML=signup?signupMarkup:loginMarkup;const note=container.closest('.form').querySelector('.notice');note.textContent='';container.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(signup){const id=container.querySelector('[name=new-id]').value.trim(),pw=container.querySelector('[name=new-password]').value,confirm=container.querySelector('[name=confirm-password]').value,local=container.querySelector('[name=email-local]').value.trim(),domain=container.querySelector('[name=email-domain]').value.trim();if(!id||!pw||!confirm||!local||!domain){note.textContent='아이디, 비밀번호와 이메일을 모두 입력해 주세요.';return}if(pw!==confirm){note.textContent='비밀번호 확인을 다시 확인해 주세요.';return}container.innerHTML=`<div class="verify-preview"><span class="login-label">ACCOUNT VERIFICATION</span><h3>인증 방법을 선택해 주세요.</h3><p>가입을 완료하려면 선택한 인증 절차를 마쳐야 합니다.</p><button type="button" data-verify="email"><strong>이메일 인증</strong><small>입력한 이메일로 인증번호 받기</small><span>→</span></button><button type="button" data-verify="phone"><strong>휴대폰 본인확인</strong><small>본인확인 서비스를 통해 인증하기</small><span>→</span></button><p class="preview-note">화면 시안 · 실제 인증이나 가입은 진행되지 않습니다.</p><button type="button" class="back-signup">← 가입 정보로 돌아가기</button><div class="verify-result" aria-live="polite"></div></div>`;container.querySelectorAll('[data-verify]').forEach(b=>b.addEventListener('click',()=>{container.querySelector('.verify-result').textContent=b.dataset.verify==='email'?'이메일 인증은 연결 전입니다. 실제 인증번호는 발송되지 않습니다.':'휴대폰 본인확인은 연결 전입니다. 실제 인증은 진행되지 않습니다.'}));container.querySelector('.back-signup').addEventListener('click',()=>mountAuth(container,true));note.textContent='';return}note.textContent='화면 시안입니다. 실제 계정 확인이나 가입은 진행되지 않습니다.'});container.querySelector('.switch-signup')?.addEventListener('click',()=>mountAuth(container,true));container.querySelector('.back-login')?.addEventListener('click',()=>mountAuth(container));container.querySelector('.check-id')?.addEventListener('click',()=>{const value=container.querySelector('[name=new-id]').value.trim();const feedback=container.querySelector('.id-feedback');if(!value){feedback.className='id-feedback error';feedback.textContent='아이디를 입력해 주세요.';return}const taken=['admin','test','secubridge'].includes(value.toLowerCase());feedback.className='id-feedback '+(taken?'error':'success');feedback.textContent=taken?'중복된 아이디입니다.':'사용 가능한 아이디입니다.'});container.querySelector('[name=new-id]')?.addEventListener('input',()=>{const feedback=container.querySelector('.id-feedback');feedback.textContent='';feedback.className='id-feedback'});const pw=container.querySelector('[name=new-password]'),confirmPw=container.querySelector('[name=confirm-password]');function checkPasswords(){const f=container.querySelector('.password-feedback');if(!f)return;if(!confirmPw.value){f.textContent='';f.className='password-feedback';return}const match=!!pw.value && pw.value===confirmPw.value;f.className='password-feedback '+(match?'success':'error');f.textContent=match?'비밀번호가 일치합니다.':'비밀번호가 일치하지 않습니다.'}pw?.addEventListener('input',checkPasswords);confirmPw?.addEventListener('input',checkPasswords);const domainInput=container.querySelector('[name=email-domain]'),domainBox=container.querySelector('.domain-combobox'),domainList=container.querySelector('.domain-options'),domainToggle=container.querySelector('.domain-toggle');if(domainInput){const domains=['naver.com','gmail.com','daum.net','kakao.com','nate.com','hanmail.net','outlook.com'];let selected=-1;function closeList(){domainList.hidden=true;domainInput.setAttribute('aria-expanded','false');domainToggle.setAttribute('aria-expanded','false');domainInput.removeAttribute('aria-activedescendant');selected=-1}function showList(filter=true){const q=filter?domainInput.value.trim().toLowerCase():'';const matches=domains.filter(d=>d.includes(q));domainList.replaceChildren();selected=-1;if(!matches.length){closeList();return}matches.forEach((d,i)=>{const item=document.createElement('li');item.id='domain-option-'+i;item.setAttribute('role','option');item.textContent=d;item.addEventListener('pointerdown',e=>{e.preventDefault();choose(d)});domainList.append(item)});domainList.hidden=false;domainInput.setAttribute('aria-expanded','true');domainToggle.setAttribute('aria-expanded','true')}function choose(d){domainInput.value=d;closeList();domainInput.focus()}domainInput.addEventListener('input',()=>showList(true));domainInput.addEventListener('keydown',e=>{const opts=[...domainList.children];if(e.key==='ArrowDown'){e.preventDefault();if(domainList.hidden){showList(true);return}selected=Math.min(selected+1,opts.length-1)}else if(e.key==='ArrowUp'&&!domainList.hidden){e.preventDefault();selected=Math.max(selected-1,0)}else if(e.key==='Enter'&&!domainList.hidden&&selected>=0){e.preventDefault();choose(opts[selected].textContent);return}else if(e.key==='Escape'){closeList();return}else{return}opts.forEach((x,i)=>x.setAttribute('aria-selected',String(i===selected)));if(opts[selected])domainInput.setAttribute('aria-activedescendant',opts[selected].id)});domainToggle.addEventListener('click',()=>{if(domainList.hidden){showList(false);domainInput.focus()}else closeList()});domainBox.addEventListener('focusout',e=>{if(!domainBox.contains(e.relatedTarget))closeList()})}container.querySelectorAll('.google,.naver').forEach(b=>b.addEventListener('click',()=>{note.textContent='화면 시안입니다. 이 기능은 아직 연결되지 않았습니다.'}));container.querySelector('.mock-help')?.addEventListener('click',()=>mountRecovery(container,'id'));}
+function mountRecovery(container,mode){const note=container.closest('.form').querySelector('.notice');note.textContent='';container.innerHTML=`<section class="recovery"><div class="recovery-top"><strong>계정 찾기</strong><button type="button" class="recovery-back">로그인으로 돌아가기</button></div><div class="recovery-tabs" role="group" aria-label="계정 찾기 선택"><button type="button" data-recovery="id" aria-pressed="${mode==='id'}">아이디 찾기</button><button type="button" data-recovery="password" aria-pressed="${mode==='password'}">비밀번호 찾기</button></div><h3>${mode==='id'?'아이디를 잊으셨나요?':'비밀번호를 잊으셨나요?'}</h3><p>${mode==='id'?'가입할 때 등록한 정보로 아이디를 찾아보세요.':'아이디를 입력하고 인증 방법을 선택해 주세요.'}</p>${mode==='password'?'<label class="recovery-label">아이디<input name="recovery-id" autocomplete="username" placeholder="가입한 아이디를 입력하세요"></label>':''}<div class="recovery-methods"><button type="button" data-method="email"><strong>이메일로 인증</strong><small>등록된 이메일로 인증번호 받기</small><span>→</span></button><button type="button" data-method="phone"><strong>휴대폰 본인확인</strong><small>본인확인 서비스로 인증하기</small><span>→</span></button></div><p class="preview-note">화면 시안 · 실제 계정 조회와 인증은 연결되지 않았습니다.</p><div class="recovery-result" aria-live="polite"></div></section>`;container.querySelector('.recovery-back').addEventListener('click',()=>mountAuth(container));container.querySelectorAll('[data-recovery]').forEach(b=>b.addEventListener('click',()=>mountRecovery(container,b.dataset.recovery)));container.querySelectorAll('[data-method]').forEach(b=>b.addEventListener('click',()=>{const out=container.querySelector('.recovery-result');if(mode==='password'&&!container.querySelector('[name=recovery-id]').value.trim()){out.textContent='아이디를 입력해 주세요.';return}out.textContent=b.dataset.method==='email'?'이메일 인증은 연결 전입니다. 인증번호는 발송되지 않습니다.':'휴대폰 본인확인은 연결 전입니다. 실제 인증은 진행되지 않습니다.'}));}
+document.querySelectorAll('.auth').forEach(x=>mountAuth(x));
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{const light=b.dataset.theme==='light';document.body.classList.toggle('light',light);document.querySelector('.logo').src=light?'../../../backend/ui/secubridge-logo-light.png':'../../../backend/ui/secubridge-logo.png';document.querySelectorAll('[data-theme]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));const data=[['01 / EVIDENCE','출처에서 시작하는 확인.','어떤 기준에서 출발했는지, 근거를 따라 확인해요.'],['02 / REMEDIATION','변화에 이유를 더하다.','무엇을 어떻게 수정할지, 적용 조건과 함께 살펴봐요.'],['03 / REVIEW','검토할 수 있는 기록으로.','재검사와 승인에 필요한 기록을 이어서 확인해요.']];document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.choice);document.querySelectorAll('[data-choice]').forEach((x,i)=>x.classList.toggle('active',i===n));document.querySelectorAll('.card').forEach((x,i)=>x.classList.toggle('selected',i===n));['detail-label','detail-title','detail-copy'].forEach((id,i)=>document.getElementById(id).textContent=data[n][i])}));</script></body></html>

@@ -1,0 +1,46 @@
+{
+  "execution_id": "3fd3da75c9bc42249e7f24e174bd871f",
+  "trace_id": "cccc637974b56a05b2a14f1853d467fa",
+  "trace_duration_seconds": 25.9,
+  "displayed_trace_cost_usd": 0.003479,
+  "cost_is_rounded": false,
+  "draft_seconds": 5.05,
+  "first_verification_seconds": 1.83,
+  "revision_seconds": 3.22,
+  "final_verification_seconds": 2.08,
+  "final_draft_claim_count": 2,
+  "distinct_citation_count": 1,
+  "claims_without_citations": 0,
+  "citation_ids_by_claim": [
+    {
+      "claim": 1,
+      "citation_ids": [
+        "doc-0693-c00706"
+      ]
+    },
+    {
+      "claim": 2,
+      "citation_ids": [
+        "doc-0693-c00706"
+      ]
+    }
+  ],
+  "verification_valid": false,
+  "verification_issues": [
+    {
+      "kind": "unsupported_claim",
+      "claim_number": 1
+    },
+    {
+      "kind": "unsupported_claim",
+      "claim_number": 2
+    },
+    {
+      "kind": "missing_requirement",
+      "requirement": "conditions"
+    }
+  ],
+  "final_status": "no_result",
+  "official_evaluation": false,
+  "hybrid_retrieve_seconds": 0.33
+}

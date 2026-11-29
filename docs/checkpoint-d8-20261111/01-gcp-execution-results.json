@@ -1,0 +1,23 @@
+{
+  "site": "https://proj3-d-npjhzxlslq-du.a.run.app",
+  "cases": [
+    {
+      "case": "A-normal",
+      "started_at": "2026-11-11T16:34:21.8569224+09:00",
+      "execution_id": "ea4e46ebeb554971af24a84a7efac505",
+      "http_status": 200,
+      "route": "map_standard",
+      "result": "no_result",
+      "failure_reason": "DRAFT_UNCHANGED"
+    },
+    {
+      "case": "B-pr323",
+      "started_at": "2026-11-11T16:34:49.3809417+09:00",
+      "execution_id": "3fd3da75c9bc42249e7f24e174bd871f",
+      "http_status": 200,
+      "route": "fix_plan",
+      "result": "no_result",
+      "failure_reason": "verification_failed"
+    }
+  ]
+}

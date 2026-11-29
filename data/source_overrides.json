@@ -1,0 +1,93 @@
+{
+ "kisa/guideline/소프트웨어_보안약점_진단가이드(2021).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=9",
+  "download_url": "https://www.kisa.kr/post/fileDownload?menuSeq=2060204&postSeq=9&attachSeq=1&lang_type=KO"
+ },
+ "kisa/guideline/소프트웨어_개발보안_가이드(2021.12.29).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=5",
+  "download_url": "https://www.kisa.kr/post/fileDownload?menuSeq=2060204&postSeq=5&attachSeq=2&lang_type=KO"
+ },
+ "kisa/guideline/Python_시큐어코딩_가이드(2023년_개정본).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=13"
+ },
+ "kisa/guideline/Javascript_시큐어코딩_가이드(2023년_개정본).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=14",
+  "download_url": "https://www.kisa.kr/post/fileDownload?menuSeq=2060204&postSeq=14&attachSeq=1&lang_type=KO"
+ },
+ "kisa/guideline/공개SW를_활용한_소프트웨어_개발보안_점검가이드.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=10"
+ },
+ "kisa/guideline/211029_모바일_전자정부서비스_앱_소스코드_검증_가이드라인.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=3"
+ },
+ "kisa/guideline/인공지능(AI) 보안 안내서(정오 수정).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=19"
+ },
+ "kisa/guideline/240525-(전체본)_SW_공급망_보안_가이드라인_최종 수정본.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=15",
+  "download_url": "https://www.kisa.kr/post/fileDownload?menuSeq=2060204&postSeq=15&attachSeq=3&lang_type=KO"
+ },
+ "kisa/guideline/주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060204/form?postSeq=22",
+  "download_url": "https://www.kisa.kr/post/fileDownload?menuSeq=2060204&postSeq=22&attachSeq=1&lang_type=KO"
+ },
+ "kisa/crypto/암호+키+관리+안내서.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=10"
+ },
+ "kisa/crypto/암호_알고리즘_및_키_길이_이용_안내서_2018.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=5"
+ },
+ "kisa/crypto/2019_패스워드_선택_및_이용_안내서.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=14"
+ },
+ "kisa/crypto/암호기술_구현_안내서_2013.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=7"
+ },
+ "kisa/crypto/제2010-23호-암호이용안내서-융합보호R_D팀.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=1"
+ },
+ "kisa/crypto/제2010-28호-암호정책수립기준안내서-융합보호R_D팀.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=3"
+ },
+ "kisa/crypto/제2010-30호-웹사이트회원탈퇴기능구현안내서.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=4"
+ },
+ "kisa/crypto/HTML5_암호기술이용_안내서.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=11"
+ },
+ "kisa/crypto/상용_소프트웨어에서의_암호기능_이용_안내서_II.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=9"
+ },
+ "kisa/crypto/상용_소프트웨어에서의_암호기능_이용_안내서_I.pdf": {
+  "source_url": "https://www.kisa.or.kr/2060305/form?postSeq=8"
+ },
+ "kisa/privacy/★홈페이지 개인정보 노출방지 안내서(2024.4.).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060301/form?postSeq=58"
+ },
+ "kisa/privacy/★정보보호 및 개인정보보호 관리체계 인증기준 안내서(2023.11).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060301/form?postSeq=54"
+ },
+ "kisa/privacy/★개인정보의+안전성+확보조치+기준+안내서(2024.10).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060301/form?postSeq=37"
+ },
+ "kisa/privacy/★개발자 대상 개인정보 보호조치 적용 안내서(2020.12.).pdf": {
+  "source_url": "https://www.kisa.or.kr/2060301/form?postSeq=25"
+ },
+ "kisa/repost/모바일_대민서비스_보안취약점_점검_가이드(국회도서관_재게시).pdf": {
+  "source_url": "https://clik.nanet.go.kr/clikr-collection/policyinfo/19/665/2022/CLIKC65222722022768159_attach_1.pdf"
+ },
+ "mybatis/sqlmap-xml.ko.html": {
+  "source_url": "https://mybatis.org/mybatis-3/ko/sqlmap-xml.html"
+ },
+ "mybatis/dynamic-sql.ko.html": {
+  "source_url": "https://mybatis.org/mybatis-3/ko/dynamic-sql.html"
+ },
+ "nia/정보시스템_감리_발주·관리_가이드(2022).pdf": {
+  "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=24365&cbIdx=99860",
+  "download_url": "https://www.nia.or.kr/common/board/Download.do?bcIdx=24365&cbIdx=99860&fileNo=3"
+ },
+ "nia/정보시스템_감리_수행_가이드(2022).pdf": {
+  "source_url": "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=24365&cbIdx=99860",
+  "download_url": "https://www.nia.or.kr/common/board/Download.do?bcIdx=24365&cbIdx=99860&fileNo=4"
+ }
+}

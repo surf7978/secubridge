@@ -1,0 +1,54 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["icn1"],
+  "functions": {
+    "api/proxy.js": {
+      "maxDuration": 300
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/login",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/demo",
+      "destination": "/demo.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/proxy?__sb_path=:path*"
+    },
+    {
+      "source": "/login",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/login"
+    },
+    {
+      "source": "/signup",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/signup"
+    },
+    {
+      "source": "/account",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/account"
+    },
+    {
+      "source": "/approval",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/approval"
+    },
+    {
+      "source": "/admin",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/admin"
+    },
+    {
+      "source": "/password-assets/:path*",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/password-assets/:path*"
+    },
+    {
+      "source": "/demo/assets/:path*",
+      "destination": "https://vercel-preview---proj3-d-npjhzxlslq-du.a.run.app/demo/assets/:path*"
+    }
+  ]
+}

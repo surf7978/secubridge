@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/portfolio",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/portfolio",
+      "destination": "https://surf7978--secubridge.us-east.modal.run/portfolio"
+    },
+    {
+      "source": "/demo",
+      "destination": "https://surf7978--secubridge.us-east.modal.run/demo"
+    },
+    {
+      "source": "/demo/assets/:path*",
+      "destination": "https://surf7978--secubridge.us-east.modal.run/demo/assets/:path*"
+    },
+    {
+      "source": "/api/portfolio/:path*",
+      "destination": "https://surf7978--secubridge.us-east.modal.run/api/portfolio/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://surf7978--secubridge.us-east.modal.run/health"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/portfolio/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+document.querySelector('#continue').onclick=()=>{window.top.location.assign('/signin-with-chatgpt?return_to=%2Flogin');};
