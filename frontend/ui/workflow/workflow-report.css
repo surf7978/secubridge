@@ -1,0 +1,207 @@
+/* Compact workspace: five stages instead of a long wall of forms. */
+.rr-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 15px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  scroll-margin-top: 80px;
+}
+.rr-tabs[hidden],
+#workflow-report-content[hidden],
+#reports-content[hidden] {
+  display: none !important;
+}
+.rr-tabs button,
+.rr-filters button,
+.rr-pager button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 13px;
+  font: inherit;
+  font-size: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.rr-tabs button[aria-selected="true"],
+.rr-filters button[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--control-border);
+  font-weight: 600;
+}
+.rr-tabs button:hover,
+.rr-filters button:hover,
+.rr-pager button:enabled:hover {
+  background: var(--surface-hover);
+}
+#workflow-report-content {
+  margin-top: 0;
+  padding: 22px;
+}
+#workflow-report-content h2 {
+  font-size: 21px;
+  margin-top: 7px;
+}
+#workflow-report-content > .wf-actions {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+#workflow-report-content > .wf-actions button {
+  padding: 10px 14px;
+}
+#wf-report-results .wf-meta {
+  margin: 10px 0;
+  max-height: 70px;
+}
+.rr-filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.rr-filters button {
+  padding: 7px 10px;
+  border-color: var(--line);
+  font-size: 11px;
+}
+.rr-results {
+  gap: 7px;
+  margin-top: 0;
+}
+.wf-report .rr-result {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.rr-result > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.rr-result > summary::-webkit-details-marker {
+  display: none;
+}
+.rr-result > summary h3 {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.6;
+}
+.rr-result > summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--text-muted);
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.rr-result[open] > summary::after {
+  content: "−";
+}
+.rr-result[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.rr-detail {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.rr-detail p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rr-detail .rr-jump {
+  justify-self: start;
+  font-size: 12px;
+  color: var(--accent-text);
+  padding: 3px 0;
+}
+.rr-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.rr-page-status {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.rr-pager button {
+  border-color: var(--line);
+  padding: 7px 11px;
+}
+.rr-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.rr-empty {
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 12px;
+}
+.rr-disclaimer {
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  margin-bottom: 0;
+}
+#wf-report-downloads {
+  max-height: 155px;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .rr-tabs button {
+    flex: 1;
+    padding: 10px 6px;
+    font-size: 11px;
+  }
+  #workflow-report-content {
+    padding: 16px;
+  }
+  #workflow-report-content h2 {
+    font-size: 18px;
+  }
+  #workflow-report-content > .wf-actions {
+    gap: 7px;
+  }
+  #workflow-report-content > .wf-actions button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+  .rr-result > summary {
+    padding: 10px;
+    gap: 7px;
+  }
+  .rr-result > summary h3 {
+    font-size: 12px;
+  }
+  .rr-filters {
+    gap: 5px;
+  }
+  .rr-filters button {
+    padding: 6px 8px;
+  }
+  .rr-pager {
+    gap: 5px;
+  }
+  .rr-pager button {
+    padding: 7px 9px;
+  }
+}

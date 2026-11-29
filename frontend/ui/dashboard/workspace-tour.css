@@ -1,0 +1,89 @@
+.sc-tour {
+  position: fixed;
+  left: 264px;
+  bottom: 22px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  z-index: 18;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  padding: 18px;
+  background: var(--surface);
+  color: var(--text-main);
+  box-shadow: 0 12px 45px #0004;
+}
+.sc-tour[hidden] {
+  display: none;
+}
+.sc-tour-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font:
+    9px/1.5 Consolas,
+    monospace;
+  color: var(--accent-text);
+  letter-spacing: 0.5px;
+}
+.sc-tour-heading button {
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 3px;
+  border: 0;
+  background: transparent;
+}
+.sc-tour h2 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 14px 0 8px;
+  letter-spacing: -0.6px;
+}
+.sc-tour p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin: 0 0 15px;
+}
+.sc-tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.sc-tour-actions button {
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  padding: 7px 11px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-size: 11px;
+}
+.sc-tour-actions button[hidden] {
+  display: none;
+}
+.sc-tour-target {
+  outline: 2px dashed var(--focus) !important;
+  outline-offset: 5px !important;
+}
+body.exp-focus .sc-tour {
+  left: 22px;
+}
+@media (max-width: 1050px) {
+  .sc-tour {
+    left: 96px;
+  }
+}
+@media (max-width: 600px) {
+  .sc-tour,
+  body.exp-focus .sc-tour {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+    padding: 16px;
+  }
+  .sc-tour h2 {
+    font-size: 16px;
+  }
+}

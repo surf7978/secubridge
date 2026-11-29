@@ -1,0 +1,144 @@
+/* Final shared palettes. The legacy light preference represents Blue mode. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0C0D10; --nav:#111216; --chrome:#111216;
+  --surface:#181A20; --paper:#181A20; --surface-subtle:#22252D; --surface-hover:#22252D;
+  --field:#111216; --line:#30343E; --ink:#F2F3F5; --text-main:#F2F3F5;
+  --text-secondary:#C5C8D0; --text-muted:#A4A9B5; --muted:#A4A9B5;
+  --blue:#435DE0; --primary-hover:#354DC9; --accent-text:#A7B5FF;
+  --accent-soft:#252B43; --selection:#252B43; --control-active:#435DE0;
+  --control-border:#656C7C; --focus:#A7B5FF; --disabled-text:#A4A9B5;
+  --danger-bg:#3B2529; --danger-text:#FFB5BC; --warning-bg:#352D20; --warning-text:#EBCD94;
+  --info-bg:#252E45; --info-text:#B7CEFF; --success-bg:#20372E; --success-text:#A9DEC3;
+  --document-shadow:0 8px 25px #0003; --exp-accent:#A7B5FF;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg:#F5F6F8; --nav:#FFFFFF; --chrome:#FFFFFF;
+  --surface:#FFFFFF; --paper:#FFFFFF; --surface-subtle:#F0F2F5; --surface-hover:#F0F2F5;
+  --field:#FFFFFF; --line:#E2E5EB; --ink:#182230; --text-main:#182230;
+  --text-secondary:#344054; --text-muted:#606B7D; --muted:#606B7D;
+  --blue:#315DE5; --primary-hover:#254BC4; --accent-text:#2952CC;
+  --accent-soft:#EDF2FF; --selection:#EDF2FF; --control-active:#315DE5;
+  --control-border:#8793A6; --focus:#2952CC; --disabled-text:#606B7D;
+  --danger-bg:#FFF0F0; --danger-text:#A32D3C; --warning-bg:#FFF5DF; --warning-text:#795516;
+  --info-bg:#EDF2FF; --info-text:#2952A4; --success-bg:#EAF6EF; --success-text:#226044;
+  --document-shadow:0 4px 16px #18223008; --exp-accent:#2952CC;
+}
+:root[data-theme] .sidebar,
+:root[data-theme] .topbar { background:var(--chrome); color:var(--text-muted); border-color:var(--line); }
+:root[data-theme] .sidebar { scrollbar-color:var(--control-border) transparent; }
+:root[data-theme] .sidebar .workspace,
+:root[data-theme] .sidebar .guide-card { background:var(--surface); border-color:var(--line); }
+:root[data-theme] .workspace strong,
+:root[data-theme] .sidebar .guide-card strong,
+:root[data-theme] .profile strong { color:var(--text-main); }
+:root[data-theme] .workspace small,
+:root[data-theme] .nav-label,
+:root[data-theme] .sidebar .guide-card p,
+:root[data-theme] .guide-kicker,
+:root[data-theme] .profile small,
+:root[data-theme] .nav-item { color:var(--text-muted); }
+:root[data-theme] .sidebar-bottom,
+:root[data-theme] .profile { border-color:var(--line); }
+:root[data-theme] .project-icon { background:var(--surface-subtle); border-color:var(--control-border); color:var(--text-main); }
+:root[data-theme] .project-icon span { background:var(--accent-text); box-shadow:0 0 0 3px var(--surface); }
+:root[data-theme] .nav-item:hover { background:var(--surface-hover); color:var(--text-main); }
+:root[data-theme] .nav-item.active { background:var(--accent-soft); color:var(--accent-text); }
+:root[data-theme] .nav-item.active::before { background:var(--accent-text); }
+:root[data-theme] .nav-item>em { color:var(--text-muted); background:var(--surface-subtle); border-color:var(--line); }
+:root[data-theme] .sidebar #guide-button { color:var(--accent-text); }
+:root[data-theme] .project-banner { background:var(--surface); border-color:var(--line); box-shadow:none; }
+:root[data-theme] .banner-content h2,
+:root[data-theme] .banner-index strong { color:var(--text-main); }
+:root[data-theme] .banner-content p,
+:root[data-theme] .banner-eyebrow,
+:root[data-theme] .banner-eyebrow>span:last-child,
+:root[data-theme] .banner-index,
+:root[data-theme] .banner-index strong span,
+:root[data-theme] .banner-index-note,
+:root[data-theme] .sc-note,
+:root[data-theme] .bridge-interaction-hint,
+:root[data-theme] .art-caption { color:var(--text-muted); }
+:root[data-theme] .banner-index { border-color:var(--line); }
+:root[data-theme] .project-banner #next-action { color:var(--accent-text); }
+:root[data-theme] .pulse-dot { background:var(--accent-text); box-shadow:none; }
+:root[data-theme] .sc-controls button { background:var(--surface-subtle); color:var(--text-secondary); border-color:var(--control-border); }
+:root[data-theme] .sc-controls button:hover { background:var(--surface-hover); color:var(--text-main); border-color:var(--accent-text); }
+:root[data-theme] .primary { background:var(--blue); color:#fff; border-color:var(--blue); box-shadow:none; }
+:root[data-theme] .primary:hover { background:var(--primary-hover); border-color:var(--primary-hover); box-shadow:none; }
+:root[data-theme] .primary:disabled,
+:root[data-theme] button:disabled { background:var(--surface-subtle); color:var(--disabled-text); border-color:var(--line); opacity:1; box-shadow:none; }
+:root[data-theme] button:disabled svg { color:inherit; }
+:root[data-theme] :focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+:root[data-theme] input,
+:root[data-theme] textarea,
+:root[data-theme] select { caret-color:var(--text-main); }
+:root[data-theme] input::placeholder,
+:root[data-theme] textarea::placeholder { color:var(--text-muted); opacity:1; }
+:root[data-theme] option { background:var(--field); color:var(--text-main); }
+:root[data-theme] .metric-label svg,
+:root[data-theme] .sort-mark { color:var(--text-muted); }
+:root[data-theme] .toast { background:var(--surface-subtle); color:var(--text-main); border-color:var(--control-border); box-shadow:0 8px 24px #0003; }
+:root[data-theme] .toast svg { color:var(--accent-text); }
+:root[data-theme] dialog::backdrop { background:#0009; }
+:root[data-theme] .wf-shell,
+:root[data-theme] .wf-report { --wf-surface:var(--surface); --wf-field:var(--field); --wf-success-bg:var(--success-bg); --wf-success-text:var(--success-text); }
+:root[data-theme] .library-illustration>span { background:var(--surface-subtle); border-color:var(--line); }
+:root[data-theme] .library-illustration>span:nth-child(2) { background:var(--surface); }
+/* Preserve the existing graph rendering, including its Blue-mode glow. */
+:root[data-theme="light"] #spectral-sculpture .sc-bars-front { filter:drop-shadow(0 0 2px #697edb30); }
+:root[data-theme="light"] #spectral-sculpture.sc-active .sc-bars-front { filter:drop-shadow(0 0 4px #667fe266); }
+:root[data-theme] .title-dot { color:var(--accent-text); }
+:root[data-theme] .sidebar .nav-item svg { color:inherit; }
+:root[data-theme] .footer-brand-dot { color:var(--accent-text); }
+
+/* Light-only finish; all Dark selectors and shared layout remain unchanged. */
+:root[data-theme="light"] .sidebar { border-right:1px solid var(--line); }
+:root[data-theme="light"] .project-banner { background:radial-gradient(ellipse at 77% 48%, #EDF2FF 0%, #F8FAFF 29%, #FFFFFF 55%); }
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .metrics { box-shadow:0 2px 9px #18223005; }
+:root[data-theme="light"] .sc-controls button { background:var(--field); }
+:root[data-theme="light"] .sc-controls button:hover { background:var(--surface-hover); }
+:root[data-theme="light"] .auth-story { background:var(--surface); color:var(--text-main); border-right:1px solid var(--line); }
+:root[data-theme="light"] .auth-story h1 { color:var(--text-main); }
+:root[data-theme="light"] .auth-story p,
+:root[data-theme="light"] .auth-story .eyebrow,
+:root[data-theme="light"] .auth-story-footer { color:var(--text-muted); }
+:root[data-theme="light"] .nav-count { color:var(--text-muted); background:var(--surface-subtle); border-color:var(--line); }
+:root[data-theme="light"] .project-banner { color:var(--text-main); }
+/* Tactile graph controls: warm plum in Dark, soft lilac in Light. */
+:root[data-theme="dark"] .sc-controls {
+  --sc-button-bg:#352C3A; --sc-button-text:#E8DBEB; --sc-button-line:#74647C;
+  --sc-button-hover:#493950; --sc-button-active:#594260; --sc-button-focus:#D7B4DD;
+  --sc-disabled-bg:#242126; --sc-disabled-text:#ABA2AE;
+}
+:root[data-theme="light"] .sc-controls {
+  --sc-button-bg:#E4F0EA; --sc-button-text:#265A43; --sc-button-line:#83A994;
+  --sc-button-hover:#D5E8DD; --sc-button-active:#C4DECF; --sc-button-focus:#2F7654;
+  --sc-disabled-bg:#EEF2EF; --sc-disabled-text:#68776E;
+}
+:root[data-theme] .sc-controls button {
+  background:var(--sc-button-bg); color:var(--sc-button-text); border-color:var(--sc-button-line);
+  box-shadow:0 1px 2px #00000008;
+}
+:root[data-theme] .sc-controls button:hover:not(:disabled) {
+  background:var(--sc-button-hover); color:var(--sc-button-text); border-color:var(--sc-button-focus);
+}
+:root[data-theme] .sc-controls button:active:not(:disabled) { background:var(--sc-button-active); }
+:root[data-theme] .sc-controls button:focus-visible { outline-color:var(--sc-button-focus); }
+:root[data-theme] .sc-controls button:disabled {
+  background:var(--sc-disabled-bg); color:var(--sc-disabled-text); border-color:var(--sc-button-line); box-shadow:none;
+}
+:root[data-theme="light"] .sc-controls .sc-capture-action {
+  background:transparent; color:#52645A; border-color:transparent; box-shadow:none;
+}
+:root[data-theme="dark"] .sc-controls .sc-capture-action {
+  background:transparent; color:#ABA2AE; border-color:transparent; box-shadow:none;
+}
+:root[data-theme] .sc-controls button.sc-capture-action:hover:not(:disabled) {
+  background:transparent; color:var(--sc-button-focus); border-color:transparent;
+}
+.theme-logo-light { display:none; }
+:root[data-theme="light"] .theme-logo-dark { display:none; }
+:root[data-theme="light"] .theme-logo-light { display:block; }

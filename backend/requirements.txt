@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+python-dotenv>=1.0
+PyJWT[crypto]>=2.10,<3
+openai==3.41.0                       # OpenRouter 및 langchain-openai 공통 SDK
+langfuse==5.0.4                       # G6: 서버 v4.59.0 이상
+langgraph==1.2.18                     # Deep Agents와 호환되는 그래프 런타임
+langgraph-checkpoint-postgres==3.2.0  # LangGraph와 호환되는 체크포인터 (G4)
+langchain==1.4.7                     # Deep Agents agent harness
+langchain-core==1.7.3                # 모델 메시지·도구·callback 계약
+langchain-openai==1.7.3              # OpenRouter ChatModel 어댑터
+deepagents==0.7.32                   # Deep Agents SDK
+psycopg[binary,pool]>=3.2
+pgvector>=0.3
+rank-bm25>=0.2                        # 하이브리드의 키워드 쪽 (형태소 분석은 조에서 선택)

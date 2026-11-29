@@ -1,0 +1,113 @@
+/* Shared surfaces and readable text for both display modes. */
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f5f6f8;--ink:#243248;--surface:#fff;--surface-subtle:#f5f7fb;
+  --surface-hover:#f3f6fc;--line:#e0e5ee;--text-main:#243248;
+  --text-secondary:#475569;--text-muted:#526078;--accent-text:#3652b4;
+  --accent-soft:#edf3ff;--selection:#f0f5ff;--field:#fff;
+  --danger-text:#924d48;--danger-bg:#fcf3f2;--warning-text:#806327;
+  --warning-bg:#faf6ed;--info-text:#385b96;--info-bg:#f0f5fe;
+  --control-border:#9daec9;--control-active:#526bea;--focus:#7e98ed;
+  --disabled-text:#8692a6;--document-shadow:0 8px 25px #24345810;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#10151e;--ink:#e5ebf5;--surface:#1a2230;--surface-subtle:#202b3b;
+  --surface-hover:#253247;--line:#344155;--text-main:#e5ebf5;
+  --text-secondary:#c5cfdf;--text-muted:#aebbd0;--accent-text:#b4c6ff;
+  --accent-soft:#293959;--selection:#263752;--field:#151e2c;
+  --danger-text:#f1b1aa;--danger-bg:#402b32;--warning-text:#e5c68e;
+  --warning-bg:#3a3327;--info-text:#b2cbff;--info-bg:#273953;
+  --control-border:#788cae;--control-active:#6684f0;--focus:#9cb3ff;
+  --disabled-text:#8390a6;--document-shadow:0 8px 25px #0003;
+}
+.theme-control{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);background:var(--surface-subtle);border-radius:7px;flex-shrink:0}
+.theme-control button{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 8px;border:1px solid transparent;border-radius:5px;font-size:11px;color:var(--text-muted);line-height:1.4}
+.theme-control svg{width:14px;height:14px;stroke-width:1.7}
+.theme-control button:hover{background:var(--surface-hover);color:var(--text-main)}
+.theme-control button[aria-pressed="true"]{background:var(--surface);color:var(--text-main);border-color:var(--line);box-shadow:0 1px 3px #0000000a}
+:root[data-theme] :focus-visible{outline-color:var(--focus)}
+:root[data-theme] .topbar,:root[data-theme] .metrics,:root[data-theme] .panel,
+:root[data-theme] .report-preview,:root[data-theme] dialog{background:var(--surface);color:var(--text-main);border-color:var(--line)}
+:root[data-theme] .page-heading h1,:root[data-theme] .section-heading h2,
+:root[data-theme] .metric-value strong,:root[data-theme] .finding-title,
+:root[data-theme] dialog h2,:root[data-theme] .source-empty h2,
+:root[data-theme] .report-document h2,:root[data-theme] .report-actions h2,
+:root[data-theme] .report-masthead>span:first-child,:root[data-theme] .guide-list strong{color:var(--text-main)}
+:root[data-theme] .page-heading p,:root[data-theme] .metric-label,:root[data-theme] .metric p,
+:root[data-theme] .metric-value>span,:root[data-theme] .breadcrumb,:root[data-theme] .breadcrumb b,
+:root[data-theme] .eyebrow,:root[data-theme] .project-version,:root[data-theme] .section-caption,
+:root[data-theme] .code-path,:root[data-theme] .finding-id,:root[data-theme] .unconfirmed,
+:root[data-theme] .retest-label,:root[data-theme] .table-footer,:root[data-theme] #selection-count,
+:root[data-theme] .demo-pill,:root[data-theme] .demo-notice,:root[data-theme] .page-footer,
+:root[data-theme] .page-footer>span:first-child,:root[data-theme] .page-footer .footer-tagline,
+:root[data-theme] .footer-version,:root[data-theme] .workflow-intro h2,
+:root[data-theme] .workflow-steps strong,:root[data-theme] .workflow-steps small,
+:root[data-theme] .source-empty p,:root[data-theme] .source-disclaimer,
+:root[data-theme] .report-actions>p,:root[data-theme] .report-document>p,
+:root[data-theme] .report-summary,:root[data-theme] .report-summary strong,
+:root[data-theme] .report-document-note,:root[data-theme] .report-document-footer,
+:root[data-theme] .report-masthead,:root[data-theme] .export-format strong,
+:root[data-theme] .export-format small,:root[data-theme] .report-actions .export-note,
+:root[data-theme] .muted,:root[data-theme] .detail-note,:root[data-theme] .code-header,
+:root[data-theme] .code-header span,:root[data-theme] .code-card.after .code-header,
+:root[data-theme] .evidence-grid>div,:root[data-theme] .evidence-grid strong,
+:root[data-theme] .retest-status,:root[data-theme] .checklist li,
+:root[data-theme] .guide-list small,:root[data-theme] .upload-area small,
+:root[data-theme] .upload-area strong,:root[data-theme] #selected-file{color:var(--text-muted)}
+:root[data-theme] .detail-copy,:root[data-theme] .detail-copy h3,
+:root[data-theme] .detail-copy pre,:root[data-theme] td{color:var(--text-secondary)}
+:root[data-theme] th{background:var(--surface-subtle);color:var(--text-secondary);border-color:var(--line)}
+:root[data-theme] td,:root[data-theme] .table-footer,:root[data-theme] .workflow-strip,
+:root[data-theme] .demo-notice,:root[data-theme] .report-masthead,
+:root[data-theme] .report-summary,:root[data-theme] .report-document-footer,
+:root[data-theme] .detail-tabs,:root[data-theme] .detail-actions,
+:root[data-theme] .evidence-grid,:root[data-theme] .evidence-grid>div,
+:root[data-theme] .checklist li,:root[data-theme] .guide-list li{border-color:var(--line)}
+:root[data-theme] tbody tr:hover{background:var(--surface-hover)}
+:root[data-theme] tbody tr.is-selected,:root[data-theme] tbody tr.is-selected:hover{background:var(--selection)}
+:root[data-theme] .search-box,:root[data-theme] .risk-control,
+:root[data-theme] .file-select-button,:root[data-theme] .secondary{background:var(--field);border-color:var(--line);color:var(--text-secondary)}
+:root[data-theme] .search-box input,:root[data-theme] .risk-control select{color:var(--text-secondary)}
+:root[data-theme] .search-box input::placeholder{color:var(--text-muted);opacity:1}
+:root[data-theme] .risk-control option{background:var(--field);color:var(--text-main)}
+:root[data-theme] .search-box>svg,:root[data-theme] .search-box kbd,
+:root[data-theme] .risk-control>svg,:root[data-theme] .risk-control>span{color:var(--text-muted)}
+:root[data-theme] .search-box:focus-within{border-color:var(--focus)}
+:root[data-theme] .search-box kbd,:root[data-theme] .header-avatar,
+:root[data-theme] .count-badge,:root[data-theme] .finding-symbol,
+:root[data-theme] .subtle-badge,:root[data-theme] .step-number,
+:root[data-theme] .export-format,:root[data-theme] .file-format,
+:root[data-theme] .code-card,:root[data-theme] .code-card.after,
+:root[data-theme] .detail-note,:root[data-theme] .retest-status,
+:root[data-theme] .guide-list li>span,:root[data-theme] .upload-area,
+:root[data-theme] .upload-icon,:root[data-theme] .empty-icon{background:var(--surface-subtle);border-color:var(--line);color:var(--text-muted)}
+:root[data-theme] .code-header{border-color:var(--line)}
+:root[data-theme] .upload-area:hover,:root[data-theme] .secondary:hover{background:var(--surface-hover);border-color:var(--control-border)}
+:root[data-theme] .file-select-button{color:var(--accent-text)}
+:root[data-theme] .filter-tabs button,:root[data-theme] .detail-tabs button{color:var(--text-muted)}
+:root[data-theme] .filter-tabs button:hover{background:var(--surface-hover)}
+:root[data-theme] .filter-tabs button.selected,:root[data-theme] .workflow-steps .current .step-number{background:var(--accent-soft);color:var(--accent-text)}
+:root[data-theme] .filter-tabs button span,:root[data-theme] .filter-tabs button.selected span{color:inherit}
+:root[data-theme] .detail-tabs button.selected{color:var(--accent-text);border-color:var(--accent-text)}
+:root[data-theme] .checkbox{background:var(--field);border-color:var(--control-border)}
+:root[data-theme] .checkbox:checked,:root[data-theme] .checkbox:indeterminate{background:var(--control-active);border-color:var(--control-active)}
+:root[data-theme] .selection-download:enabled{background:var(--accent-soft);color:var(--accent-text);border-color:var(--control-border)}
+:root[data-theme] .selection-download:disabled{background:var(--surface-subtle);color:var(--disabled-text);border-color:var(--line)}
+:root[data-theme] .row-arrow,:root[data-theme] .icon-button,:root[data-theme] .help-link{color:var(--text-muted)}
+:root[data-theme] .row-arrow:hover,:root[data-theme] .icon-button:hover{background:var(--surface-hover);border-color:var(--control-border);color:var(--text-main)}
+:root[data-theme] .icon-button,:root[data-theme] .help-link,:root[data-theme] .footer-version{border-color:var(--line)}
+:root[data-theme] .badge.high{background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-bg)}
+:root[data-theme] .badge.medium,:root[data-theme] .badge.review,
+:root[data-theme] .metric-status.amber{background:var(--warning-bg);color:var(--warning-text);border-color:var(--warning-bg)}
+:root[data-theme] .badge.draft,:root[data-theme] .metric-status.blue{background:var(--info-bg);color:var(--info-text)}
+:root[data-theme] .empty-state{color:var(--text-main)}
+:root[data-theme] .empty-state p{color:var(--text-muted)}
+:root[data-theme] .header-divider,:root[data-theme] .footer-divider,
+:root[data-theme] .workflow-steps li:not(:last-child)::after{background:var(--line)}
+:root[data-theme] .report-preview{box-shadow:var(--document-shadow)}
+:root[data-theme="dark"] .library-illustration>span{background:var(--surface-subtle);border-color:var(--line)}
+:root[data-theme="dark"] .library-illustration>span:nth-child(2){background:var(--surface)}
+:root[data-theme="dark"] .project-banner{border-color:#3a4862;background:#1c2638}
+:root[data-theme="dark"] dialog::backdrop{background:#02050bb3}
+@media(max-width:600px){.theme-control{gap:1px;padding:2px}.theme-control button{padding:5px}.theme-control button span{display:none}.topbar-right{gap:8px}.theme-control svg{width:14px;height:14px}}

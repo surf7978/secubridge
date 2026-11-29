@@ -1,0 +1,158 @@
+.bridge-stage #spectral-sculpture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: default;
+  outline: none;
+}
+.sc-bars-front {
+  filter: drop-shadow(0 0 2px #72dcfa40);
+}
+.sc-active .sc-bars-front {
+  filter: drop-shadow(0 0 4px #82dbff88);
+}
+.sc-controls {
+  display: grid;
+  gap: 5px;
+  max-width: 310px;
+  margin-top: 20px;
+}
+.sc-control-row {
+  display: grid;
+  gap: 6px;
+}
+.sc-control-row-primary { grid-template-columns: 1fr 1fr 1fr; }
+.sc-control-row-transport { grid-template-columns: repeat(2, max-content); justify-content: center; gap: 8px; }
+.sc-controls button {
+  margin: 0;
+  border: 1px solid #577189;
+  background: #192c3e;
+  color: #c4e4f2;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  min-width: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.sc-controls .sc-control-row-primary button { padding-inline: 3px; font-size: 10px; }
+.sc-control-row-transport button { min-width: 68px; padding: 5px 11px; }
+.sc-controls button:hover {
+  border-color: #85e5e3;
+  background: #244252;
+  color: #edffff;
+}
+.sc-controls button:focus-visible {
+  outline: 2px solid #a3e4ed;
+  outline-offset: 3px;
+}
+.sc-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sc-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  line-height: 1.7;
+  color: #a5bed2;
+  margin-top: 3px;
+  min-height: 16px;
+}
+.sc-note > span { min-width: 0; }
+.sc-controls .sc-capture-action {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 9px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 1251px) {
+  .project-banner .banner-art:has(#spectral-sculpture) {
+    width: 480px;
+    max-width: 47%;
+    right: 100px;
+    top: 8px;
+    bottom: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .project-banner:has(#spectral-sculpture) {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .project-banner:has(#spectral-sculpture) .banner-content {
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+  .project-banner .banner-art:has(#spectral-sculpture) {
+    opacity: 1;
+    position: relative;
+    width: 100%;
+    height: 210px;
+    flex: 0 0 210px;
+    max-width: none;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    margin: 0 0 20px;
+    pointer-events: auto;
+  }
+  .bridge-stage #spectral-sculpture {
+    pointer-events: auto;
+  }
+  .bridge-stage:has(#spectral-sculpture) .bridge-interaction-hint {
+    display: none;
+  }
+  .bridge-stage:has(#spectral-sculpture) .art-caption {
+    display: block;
+    font-size: 6px;
+    bottom: -8px;
+  }
+  .sc-controls {
+    margin-top: 14px;
+    gap: 5px;
+    max-width: 100%;
+  }
+  .sc-controls button {
+    padding: 7px 3px;
+    min-height: 36px;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+  }
+  .sc-control-row-transport button {
+    width: auto;
+    min-width: 72px;
+    min-height: 32px;
+    padding: 5px 11px;
+  }
+  .sc-note {
+    grid-column: 1/-1;
+    flex-wrap: wrap;
+  }
+  .sc-control-row { gap: 5px; }
+  .sc-controls .sc-control-row-primary button { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-bars-front,
+  .sc-active .sc-bars-front {
+    filter: none;
+  }
+}

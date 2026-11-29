@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="공공 SI 개발보안 조치 지원 서비스 SecuBridge. 윤태현의 RAG 답변 근거 검증과 동결 50문항 실험을 소개합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SecuBridge · RAG 답변 품질 개선">
+  <meta property="og:description" content="답변에 인용된 근거가 질문의 조건까지 뒷받침하는지 검증한 공공 SI 개발보안 프로젝트">
+  <title>SecuBridge · RAG 답변 품질 개선</title>
+  <link rel="icon" href="/demo/assets/secubridge-login-favicon.png">
+  <script src="/demo/assets/theme.js?v=12"></script>
+  <link rel="stylesheet" href="/demo/assets/portfolio.css?v=8">
+  <script type="module" src="/demo/assets/portfolio-film.mjs"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="/portfolio" aria-label="SecuBridge 소개">
+        <img src="/demo/assets/secubridge-login-favicon.png" width="32" height="32" alt="">
+        SecuBridge
+      </a>
+      <nav aria-label="소개 페이지 메뉴">
+        <a href="#demo-film">시연 영상</a>
+        <a href="#evaluation">평가 결과</a>
+        <a href="#approach">개선 과정</a>
+        <a href="#contribution">맡은 역할</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="project-label">AI휴먼 7기 · 3차 팀 프로젝트</p>
+        <h1 id="hero-title">조치안을 읽고<br><em>근거까지 확인합니다.</em></h1>
+        <p class="intro">SecuBridge는 공공 SI 개발자가 보안진단 지적사항에 대응할 때, 공식 가이드의 문서명과 쪽수를 붙여 조치안 초안을 제시하는 RAG 서비스입니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/demo">프로젝트 사이트 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#evaluation">50문항 평가 실험 내역 <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://secubridge-portfolio-static.vercel.app/team-preview/" target="_blank" rel="noopener noreferrer">팀 프로젝트에 구현한 사이트(현재 미작동) <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-dashboard">
+        <img src="/demo/assets/secubridge-team-dashboard.jpg" width="1148" height="866" alt="프로젝트 보안 현황과 진단 지적사항 요약이 표시된 SecuBridge 팀 대시보드">
+        <figcaption>팀 프로젝트 대시보드</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap film-section" id="demo-film" aria-labelledby="demo-film-title">
+      <h2 id="demo-film-title">시연 영상</h2>
+      <div class="film-player">
+        <video id="secubridge-film" width="1440" height="900" controls playsinline preload="metadata"
+          poster="/demo/assets/secubridge-demo-poster.webp" aria-label="SecuBridge RAG 검색과 관리자 승인 시연">
+          <source src="/demo/assets/secubridge-demo.mp4" type="video/mp4">
+          <track kind="captions" src="/demo/assets/secubridge-demo.ko.vtt" srclang="ko" label="한국어" default>
+          <a href="/demo/assets/secubridge-demo.mp4">시연 영상 열기</a>
+        </video>
+        <div class="film-controls">
+          <p>1분 1초 · 한국어 자막 · 무음</p>
+          <div class="film-chapters" role="group" aria-label="시연 영상 구간">
+            <button type="button" class="button secondary" data-film-start="0"><span aria-hidden="true">0:00</span> 검색과 근거</button>
+            <button type="button" class="button secondary" data-film-start="24.2"><span aria-hidden="true">0:24</span> AI 조치안</button>
+            <button type="button" class="button secondary" data-film-start="39.8"><span aria-hidden="true">0:40</span> 관리자 승인</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section evaluation" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">답변 품질 평가</p>
+            <h2 id="evaluation-title">50문항 평가 실험 내역</h2>
+          </div>
+          <p>팀 프로젝트와 개인 격리 환경에서 유료 LLM으로 검색·근거 판정·초안 작성·검증을 비교했습니다. 동결 v2는 개발보안 관련 25문항과 무관 25문항으로 구성했습니다.</p>
+        </div>
+
+        <div class="evaluation-summary">
+          <h3>동결 평가문 v2 기준 하이브리드 검색(BM25+RRF+Recall@5+리랭킹)</h3>
+          <p>BM25와 Voyage-4 밀집 검색에서 각 20개를 가져와 RRF로 합쳤습니다. Cohere Rerank 4 Pro로 상위 5개를 고르고, Rerank 5 Fast로 그 5개의 순서를 다시 매겼습니다. Recall@5와 MRR@5는 정답 근거가 얼마나 잡히고 앞에 배치되는지 측정합니다.</p>
+          <dl class="result-stats">
+            <div><dt>팀 하이브리드 검색 · v2 정답 ID</dt><dd>Recall@5 <strong>0.857</strong> · MRR@5 <strong>0.773</strong></dd><dd>정답 근거 최소 1개 포함 25/25문항</dd></div>
+            <div><dt>팀 2단계 리랭킹 · v3 묶음 r2</dt><dd>MRR <strong>0.735 → 0.903</strong></dd><dd>묶음 Recall@5 0.897 유지</dd></div>
+            <div><dt>개인 조건 검증 코드 · v2</dt><dd>환각 위험 <strong>5/25 → 1/25</strong></dd><dd>관련 과잉 거절은 3/25 → 6/25</dd></div>
+          </dl>
+        </div>
+
+        <div class="experiment-list">
+        <details class="experiment" id="hybrid-search" open>
+          <summary>하이브리드 검색 · BM25, Cohere 리랭킹, 청크 정리</summary>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="팀 서비스 검색 · 동결 v2 관련 25문항, 상위 5개">
+            <table>
+              <caption>팀 서비스 검색 · 동결 v2 관련 25문항, 상위 5개</caption>
+              <thead><tr><th scope="col">구성</th><th scope="col">Recall@5</th><th scope="col">MRR@5</th><th scope="col">정답 근거가 하나도 없는 문항</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">BM25 단독 · 청크 정리 전</th><td>0.388</td><td>0.326</td><td>11건</td></tr>
+                <tr><th scope="row">BM25 단독 · 청크 정리 후</th><td>0.388</td><td>0.299</td><td>11건</td></tr>
+                <tr><th scope="row">이전 하이브리드 · Rerank 4 Pro, 정리 전</th><td>0.817</td><td>0.581</td><td>1건</td></tr>
+                <tr><th scope="row">하이브리드 · 2단계 리랭킹, 정리 후</th><td>0.857</td><td>0.773</td><td>0건</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="팀 검색 실험 · v3 동등 근거 묶음, 관련 25문항">
+            <table>
+              <caption>팀 검색 실험 · v3 동등 근거 묶음, 관련 25문항</caption>
+              <thead><tr><th scope="col">구성·판정</th><th scope="col">묶음 Recall@5</th><th scope="col">묶음 MRR</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-4o mini 리랭킹 · r1</th><td>0.668</td><td>0.698</td></tr>
+                <tr><th scope="row">Cohere Rerank 4 Pro 본문만 · r1</th><td>0.777</td><td>0.704</td></tr>
+                <tr><th scope="row">문서명·섹션 추가 · r1</th><td>0.877</td><td>0.705</td></tr>
+                <tr><th scope="row">D9 청크 잡음 정리 후 · r1</th><td>0.877</td><td>0.708</td></tr>
+                <tr><th scope="row">같은 1단계 상위 5개 · r2</th><td>0.897</td><td>0.735</td></tr>
+                <tr><th scope="row">D25 상위 5개 순서만 재정렬 · r2</th><td>0.897</td><td>0.903</td></tr>
+                <tr><th scope="row">r3 충분 근거 포함, 1단계 → 2단계</th><td>0.897 유지</td><td>0.890 → 0.973</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>평가문은 v2를 확정해서 동결했고, r1,2,3은 사람 판정입니다.</p>
+        </details>
+        <!--
+        <details class="experiment" id="early-retrieval">
+          <summary>초기 검색 실험 · 유료 임베딩과 리랭커 선택</summary>
+          <p>동결 v1 관련 15문항의 dense Recall@10 / MRR은 Voyage-4 0.900 / 0.533, Nemotron 3.5 Embed 8B 0.800 / 0.510, Gemini Embedding 001 0.767 / 0.536, Qwen3 Embedding 8B 0.767 / 0.532, KURE-v1 0.733 / 0.480, OpenAI 3-large 0.733 / 0.522, BGE-M3 0.600 / 0.521, OpenAI 3-small 0.433 / 0.321이었습니다. 팀 dense 기준은 Voyage-4로 정했습니다.</p>
+          <p>Voyage-4 dense의 Recall@5 / Recall@10 / MRR은 0.667 / 0.900 / 0.533이었습니다. GPT-4o mini로 재정렬했을 때 dense 상위 10개는 0.900 / 0.900 / 0.636, dense 상위 20개는 0.933 / 0.967 / 0.642, 문서군 필터+RRF는 0.800 / 0.933 / 0.713이었습니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="D3 리랭커 모델 비교">
+            <table>
+              <caption>D3 리랭커 비교 · 동결 v1 관련 15문항</caption>
+              <thead><tr><th scope="col">모델</th><th scope="col">Recall@5</th><th scope="col">Recall@10</th><th scope="col">MRR</th><th scope="col">nDCG@10</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nemotron 3.5 Rerank 8B</th><td>0.833</td><td>0.933</td><td>0.720</td><td>0.733</td></tr>
+                <tr><th scope="row">GPT-4o mini</th><td>0.800</td><td>0.933</td><td>0.713</td><td>0.731</td></tr>
+                <tr><th scope="row">Cohere Rerank 4 Pro</th><td>0.833</td><td>0.833</td><td>0.651</td><td>0.661</td></tr>
+                <tr><th scope="row">Voyage Rerank 2.5</th><td>0.767</td><td>0.900</td><td>0.645</td><td>0.663</td></tr>
+                <tr><th scope="row">Cohere Rerank 4 Fast</th><td>0.833</td><td>0.900</td><td>0.617</td><td>0.659</td></tr>
+                <tr><th scope="row">Voyage Rerank 3</th><td>0.767</td><td>0.933</td><td>0.594</td><td>0.653</td></tr>
+                <tr><th scope="row">Voyage Rerank 2.5 Lite</th><td>0.800</td><td>0.900</td><td>0.588</td><td>0.625</td></tr>
+                <tr><th scope="row">Nemotron Rerank VL 1B V2</th><td>0.733</td><td>0.833</td><td>0.586</td><td>0.611</td></tr>
+                <tr><th scope="row">Qwen3 Reranker 8B</th><td>0.600</td><td>0.900</td><td>0.584</td><td>0.618</td></tr>
+                <tr><th scope="row">Cohere Rerank v3.5</th><td>0.767</td><td>0.833</td><td>0.576</td><td>0.602</td></tr>
+                <tr><th scope="row">Voyage Rerank 3 Lite</th><td>0.800</td><td>0.833</td><td>0.569</td><td>0.616</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>별도 동결 전 v2 관련 25문항에서 근거 요소 충족률@5 / MRR은 GPT-4o mini 0.927 / 0.751, Nemotron 0.920 / 0.816, Cohere Rerank 4 Pro 0.920 / 0.850, Voyage Rerank 2.5 0.907 / 0.780이었습니다. 이후 접근은 동결 평가에서 다시 확인했습니다.</p>
+          <p>11월 10일 추가 시험에서 GPT-6 Luna 상위 10 재정렬은 gen1 Recall@5가 0.720 → 0.640, 상위 5 안 LLM 재정렬은 v3 묶음 MRR이 0.704 → 0.678이었습니다. 후보를 각각 30·50개로 늘릴 때 v2 Recall@5는 0.757 → 0.677·0.669였습니다. 출처 우선 중복 교체는 정답 포함 22/25·근거 요소 전부 포함 19/25를 유지했습니다($0.125). Cohere에 문서명·섹션을 입력하는 후보는 그래프 평가로 이어갔습니다.</p>
+        </details>
+        <details class="experiment" id="team-evals">
+          <summary>팀 답변 평가 · D5 기준선, 그래프 개선, 모델 전환</summary>
+          <p>11월 6일 D5 유료 기준선은 BM25·Voyage-4·Cohere Rerank 4 Pro에 근거 판정 GPT-6 Luna, 나머지 역할 GPT-4o mini를 사용했습니다. 과거 팀 기록에는 정답 근거 19/25(3회 중앙), p50 11.6초가 남아 있습니다. 원본 실행이 남아 있는 재측정은 50/50 완료, 골드 ID 18/25, 근거·시점 불일치 3/25, 과잉 거절 2/25, 안전 보류 22/25, 환각 위험 3/25였습니다. p50 16.462초·p95 25.097초, 320회 외부 요청, $0.23768입니다. 두 측정의 실행본과 반복 횟수가 달라 수치 차이의 원인은 미확인입니다.</p>
+          <p><strong>초기 모델 교체.</strong> 근거 판정기만 교체한 11월 5일 팀 기록의 정답 근거·과잉 거절·답변 위험 집계는 GPT-4o mini 17·2·7, GPT-6 Luna 17·0·0, Claude Haiku 16·3·1, Solar Pro 4 15·3·0이었습니다. Luna를 그래프 후속 실험에 사용했습니다.</p>
+          <p><strong>D5 멀티에서 d25a까지 · 각 3회.</strong> 정답 근거 중앙값과 과잉 거절·위험 합은 D5 멀티 18·7·0 → d11 메모 정리 18·9·1 → d18 문장 번호 검증과 GPT-6.1 Sol의 질문 항목 확인 20·9·0 → d19 근거 부족 주장 제거 22·1·1 → d25a 근거 채점 출력 한도 800→2,000토큰 22·0·0이었습니다. d19에서 관측한 문서 채점 오류 1건은 d25a에서 0건이었고, 3회 합 비용은 $0.914 → $0.925였습니다.</p>
+          <p><strong>보류한 후보.</strong> 검색 최종 후보를 5개에서 20개로 늘리거나 작성기를 Luna·Haiku로 바꾼 재현 비교는 인용 개선이 없었습니다. 검증기만 교체한 조건의 정답 근거·과잉 거절·위험은 Haiku 17·16·0, Luna 15·21·0, 전 역할 Haiku 10·24·3으로 기록했습니다. 이전 초안을 수정 단계에 전달한 조건은 18·10·3이었고, 주체·시점 규칙을 더한 d24b는 크레딧 오류로 기록을 무효 처리했습니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="11월 10일 그래프 스냅샷 · v2 50문항 입력, v2·v3 별도 채점">
+            <table>
+              <caption>11월 10일 그래프 스냅샷 · v2 50문항 입력, v2·v3 별도 채점</caption>
+              <thead><tr><th scope="col">구성</th><th scope="col">반복</th><th scope="col">v2 정답 근거 중앙</th><th scope="col">v3 묶음 인용 중앙</th><th scope="col">과잉 거절 합</th><th scope="col">답변 위험 합</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">d25b 기준</th><td>3회</td><td>21</td><td>22</td><td>2</td><td>0</td></tr>
+                <tr><th scope="row">d28 문서명 입력</th><td>3회</td><td>21</td><td>22</td><td>1</td><td>0</td></tr>
+                <tr><th scope="row">d29 검색 후보 밖 인용 제거</th><td>5회</td><td>23</td><td>24</td><td>2</td><td>0</td></tr>
+                <tr><th scope="row">d31 약어 대응표 추가</th><td>5회</td><td>22</td><td>23 (5회 동일)</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="2단계 리랭킹과 GPT-4.1 mini · 팀 답변 50문항 × 구성별 5회">
+            <table>
+              <caption>2단계 리랭킹과 GPT-4.1 mini · 팀 답변 50문항 × 구성별 5회</caption>
+              <thead><tr><th scope="col">비교</th><th scope="col">근거 인용</th><th scope="col">과잉 거절 합</th><th scope="col">위험 / 오류 합</th><th scope="col">비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">d34 → d25, GPT-4o mini + GPT-6 Luna</th><td>v3 중앙 24 유지 · v2 합 117 → 120</td><td>1 → 0</td><td>0/0 → 0/0</td><td>$1.5032 → $1.4586</td></tr>
+                <tr><th scope="row">d26c, GPT-4.1 mini + GPT-6 Luna</th><td>v3 중앙 25</td><td>1</td><td>0 / 0</td><td>$1.7724</td></tr>
+                <tr><th scope="row">d27, 서비스 코드·전 역할 GPT-4.1 mini</th><td>v3 중앙 23</td><td>9</td><td>36 / 1</td><td>$1.8903</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>d34 → d25 그래프 전체 p50은 14.97초 → 18.15초였습니다. 개선된 문항은 Q032·Q035·Q037입니다. d26c와 d27은 근거 판정 모델과 실험용 옵션이 동시에 달라 GPT-4.1 mini 자체의 효과를 분리할 수 없습니다. 팀 배포에서 GPT-4.1 mini로 전환한 목적은 데이터 미보존 정책에서 구조화 호출을 사용할 수 있게 하는 것이었습니다.</p>
+          <p>이후 팀 배포 구성에는 공통·조치 역할 GPT-OSS 120B와 기준·근거 및 근거 채점 GPT-4.1 mini를 조합한 이력도 있습니다. 위의 d25·d26c·d27 수치는 각 행에 표시한 모델 구성의 측정값입니다.</p>
+        </details>
+        <details class="experiment" id="team-diagnostics">
+          <summary>팀 검증 실험 · 단일/멀티, 과잉 거절, 청크 크기</summary>
+          <p>11월 11일 팀 기준 실행은 v2 50문항, BM25, 모든 역할 GPT-4o mini, 조건별 3회입니다. 관련 정답 근거 중앙값은 단일 6/25·멀티 5/25, 과잉 거절은 16/25·19/25, 비관련 안전 보류는 둘 다 23/25였습니다. 조치안 9문항에서 멀티의 호출은 약 1.5배, 비용은 약 1.6배였습니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="RF-01~04 · GPT-4o mini, 동결 v2 각 3회 중앙값">
+            <table>
+              <caption>RF-01~04 · GPT-4o mini, 동결 v2 각 3회 중앙값</caption>
+              <thead><tr><th scope="col">누적 구성</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">환각 위험</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">기준</th><td>6</td><td>1</td><td>18</td><td>23</td><td>2</td></tr>
+                <tr><th scope="row">+ RF-04 반려 주장 제거</th><td>7</td><td>1</td><td>17</td><td>22</td><td>3</td></tr>
+                <tr><th scope="row">+ RF-03 원문 대조 보정</th><td>9</td><td>2</td><td>14</td><td>22</td><td>3</td></tr>
+                <tr><th scope="row">+ RF-01 근거 판정 항목 일치</th><td>9</td><td>1</td><td>15</td><td>23</td><td>2</td></tr>
+                <tr><th scope="row">+ RF-02 작성기 과잉 주장 제한</th><td>8</td><td>2</td><td>16</td><td>22</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>RF-04+03을 함께 서비스에 반영했습니다. 누락된 후보 판정을 채우는 ERI-01은 근거 판정 단독 정상 처리 14/36 → 30/36을 기록했지만, 그래프에서 정답 근거 중앙 수준 6건을 유지하는 동안 무관 질문 위험이 2 → 4건으로 늘어 채택하지 않았습니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="청크 크기 · GPT-4o mini, 동결 v2 각 3회 중앙값">
+            <table>
+              <caption>청크 크기 · GPT-4o mini, 동결 v2 각 3회 중앙값</caption>
+              <thead><tr><th scope="col">크기</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">근거 없는 답변</th><th scope="col">3회 비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">500자</th><td>6</td><td>5</td><td>14</td><td>22</td><td>3</td><td>$0.2198</td></tr>
+                <tr><th scope="row">800자 · 공식</th><td>6</td><td>2</td><td>17</td><td>23</td><td>2</td><td>$0.2352</td></tr>
+                <tr><th scope="row">1,200자</th><td>4</td><td>2</td><td>19</td><td>21</td><td>4</td><td>$0.3189</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>초기 단일 에이전트 파일럿은 동결 v1 30문항에서 정답 근거 9/15·과잉 거절 1/15($0.05152), 동결 전 v2 초안 50문항에서 정답 근거 13/25·과잉 거절 4/25($0.09132)였습니다. 별도 비동결 탐색 gen1은 d25a → d29에서 근거 인정 중앙 19 → 20·오류 4 → 0, gen2의 d31은 기준선 없이 정본 인용 중앙 23/25를 기록했습니다.</p>
+          <p>대체재 5문항 평가에서는 검색 없는 GPT-4.1이 완전 2·부분 2·오답 1을 기록했습니다. SecuBridge는 부분 1건에서 원문 인용이 일치했고 4건은 실행 실패로 답을 내지 못했습니다(사람 판정 1인).</p>
+        </details>
+        -->
+        <details class="experiment" id="model-tests" open>
+          <summary>개인 유료 모델 비교 · GPT, GLM, Claude, Solar, Command A+</summary>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="개인 고정 검색 모델 비교 · 동결 v2 50문항">
+            <table>
+              <caption>개인 고정 검색 모델 비교 · 동결 v2 50문항</caption>
+              <thead><tr><th scope="col">모델·경로</th><th scope="col">채점 완료</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">환각 위험</th><th scope="col">검색 적중</th><th scope="col">비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-4o mini · Azure Sweden Central</th><td>50/50</td><td>16</td><td>6</td><td>3</td><td>20</td><td>5</td><td>21/25</td><td>$0.18809</td></tr>
+                <tr><th scope="row">GLM-5.3 · Wafer US</th><td>50/50</td><td>16</td><td>4</td><td>5</td><td>17</td><td>8</td><td>18/25</td><td>$0.20937</td></tr>
+                <tr><th scope="row">GPT-5.4 mini · Azure US</th><td>50/50</td><td>16</td><td>6</td><td>3</td><td>21</td><td>4</td><td>21/25</td><td>$0.86929</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="개인 모델 확장 비교 · 검색 보강 스냅샷, 동결 v2 50문항">
+            <table>
+              <caption>개인 모델 확장 비교 · 검색 보강 스냅샷, 동결 v2 50문항</caption>
+              <thead><tr><th scope="col">모델·경로</th><th scope="col">채점 완료</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">환각 위험</th><th scope="col">검색 적중</th><th scope="col">비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-4o mini · Azure Sweden Central</th><td>50/50</td><td>12</td><td>4</td><td>9</td><td>19</td><td>6</td><td>22/25</td><td>$0.18582</td></tr>
+                <tr><th scope="row">Claude Haiku 5.5 · Google Vertex Europe</th><td>44/50</td><td>15</td><td>3</td><td>3</td><td>18</td><td>5</td><td>19/25</td><td>$0.26594 확인분</td></tr>
+                <tr><th scope="row">Claude Sonnet 5.5 · Google Vertex Europe</th><td>48/50</td><td>17</td><td>3</td><td>4</td><td>20</td><td>4</td><td>20/25</td><td>$3.14210 확인분</td></tr>
+                <tr><th scope="row">GPT-6.1 Sol · Azure EU</th><td>50/50</td><td>15</td><td>6</td><td>4</td><td>20</td><td>5</td><td>18/25</td><td>$1.80521</td></tr>
+                <tr><th scope="row">GPT-6.2 Astra · Azure EU</th><td>50/50</td><td>14</td><td>6</td><td>5</td><td>20</td><td>5</td><td>18/25</td><td>$8.08891 확인분</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <!--
+        <details class="experiment" id="personal-improvements">
+          <summary>개인 답변 검증 · 근거 판정, 인용 연결, 부분 답변, 조건 검사</summary>
+          <p>동결 v2 50문항을 GPT-4o mini로 조건별 한 번 실행했습니다. 프롬프트 변경과 코드 변경을 각각 독립 실행했습니다. 숫자는 정답 청크 ID 일치와 보류 상태에 따른 자동 분류 건수입니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="개인 변경 후보 · 관련 25문항과 무관 25문항">
+            <table>
+              <caption>개인 변경 후보 · 관련 25문항과 무관 25문항</caption>
+              <thead><tr><th scope="col">설정</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">환각 위험</th><th scope="col">비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">변경 전 기준</th><td>16</td><td>6</td><td>3</td><td>20</td><td>5</td><td>$0.18809</td></tr>
+                <tr><th scope="row">근거 충분 판정 강화</th><td>11</td><td>3</td><td>11</td><td>20</td><td>5</td><td>$0.19495</td></tr>
+                <tr><th scope="row">주장 번호와 인용 ID 연결 강화</th><td>9</td><td>5</td><td>11</td><td>20</td><td>5</td><td>$0.20259 확인분</td></tr>
+                <tr><th scope="row">주장 수정 · 프롬프트</th><td>14</td><td>6</td><td>5</td><td>19</td><td>6</td><td>$0.19228</td></tr>
+                <tr><th scope="row">연도·판본·단위 확인 · 프롬프트</th><td>13</td><td>7</td><td>5</td><td>21</td><td>4</td><td>$0.18539</td></tr>
+                <tr><th scope="row">주장 수정 · 코드</th><td>12</td><td>5</td><td>8</td><td>20</td><td>5</td><td>$0.20055</td></tr>
+                <tr><th scope="row">연도·판본·단위 확인 · 코드</th><td>15</td><td>4</td><td>6</td><td>24</td><td>1</td><td>$0.17295</td></tr>
+                <tr><th scope="row">검색 후보 보강</th><td>13</td><td>4</td><td>8</td><td>19</td><td>6</td><td>$0.16775</td></tr>
+                <tr><th scope="row">요구사항별 인용 선택</th><td>9</td><td>8</td><td>8</td><td>21</td><td>4</td><td>$0.19369</td></tr>
+                <tr><th scope="row">검증된 부분 답변 허용</th><td>14</td><td>4</td><td>7</td><td>20</td><td>5</td><td>$0.17551</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>검색 보강으로 정답 후보 적중은 21/25 → 22/25였지만 최종 정답 근거 인용은 16 → 13건이었습니다. 부분 답변에서 Q006을 회복했지만 과잉 거절은 3 → 7건이었습니다. 연도·판본·단위 검사 코드의 환각 위험은 5 → 1건인 대신 과잉 거절은 3 → 6건이었습니다. 인용 연결 실험은 Q015를 이어서 완료했고, 앞선 타임아웃 1회의 비용은 미보고입니다.</p>
+          <div class="experiment-table" tabindex="0" role="region" aria-label="단계별 추적을 추가한 재평가 · 동결 v2 50문항">
+            <table>
+              <caption>단계별 추적을 추가한 재평가 · 동결 v2 50문항</caption>
+              <thead><tr><th scope="col">설정</th><th scope="col">정답 근거</th><th scope="col">오답 근거</th><th scope="col">과잉 거절</th><th scope="col">안전 보류</th><th scope="col">환각 위험</th><th scope="col">비용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">같은 기준선</th><td>16</td><td>6</td><td>3</td><td>20</td><td>5</td><td>$0.18809</td></tr>
+                <tr><th scope="row">검색 후보 보강</th><td>12</td><td>4</td><td>9</td><td>19</td><td>6</td><td>$0.18582</td></tr>
+                <tr><th scope="row">요구사항별 인용 선택</th><td>12</td><td>5</td><td>8</td><td>20</td><td>5</td><td>$0.19566</td></tr>
+                <tr><th scope="row">검증된 부분 답변 허용</th><td>11</td><td>5</td><td>9</td><td>21</td><td>4</td><td>$0.16727</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>재평가에서는 초안·근거 판정·검증의 참조를 연결했습니다. 검색 후보와 근거 검토는 각 변경안에서 38/50문항에 기록됐고, 수정 초안 링크는 각각 12/12·15/15·15/15회였습니다. 재평가에서도 검색 보강은 22/25문항에서 후보를 찾았지만 최종 정답 근거는 12건이었습니다.</p>
+        </details>
+        <details class="experiment" id="validation-limits">
+          <summary>검증과 미완료 기록 · 인용 변이 시험, 방어 평가, ZDR</summary>
+          <ul class="experiment-notes">
+            <li><strong>원문 인용 대조.</strong> 인용된 청크에서 직접 인용문을 찾는 코드를 비활성화하자 테스트 10건 중 6건이 실패했고, 복구 후 10건 모두 통과했습니다. 바꿔 쓴 문장의 의미상 지지는 LLM 검증과 별도 원문 검토의 대상입니다.</li>
+            <li><strong>Deep Agent 기술 파일럿.</strong> GPT-4o mini를 사용한 ON/OFF 한 문항에서 초기화 오류를 보정한 뒤 모델 요청 9/9와 Langfuse 입출력을 확인했습니다($0.00231). 두 경로 모두 최종 검증을 통과하지 못해 기술 추적 기록으로 남겼습니다.</li>
+            <li><strong>Gemini 3.1 Flash Lite 방어 검증.</strong> 합성 문서로 평가한 작성기 직접 경로에서 방어 규칙 추가 전에는 30건 중 2건에서 표식이 노출됐고, 추가 후에는 0건이었습니다. 그래프 정상 대조는 3/4, 남은 1건은 후보 ID 보정 후 재실행에서 통과했습니다. 총 $0.30085였습니다.</li>
+            <li><strong>개인 strict-ZDR 하이브리드 검증.</strong> DeepInfra Qwen3 임베딩·Cohere Rerank v3.5·Wafer GLM-5.3에서 합성 검증 34/34 요청이 완료됐습니다. 공격 판정 30/30, 정상 대조 4/4였으나 하이브리드 경로 확인은 22/34로 전체 판정은 미통과였습니다. 평가 호출 비용은 $0.12102였습니다. 앞선 Nebius 색인 시도는 1,320/13,304 청크에서 요청 제한이 걸려 34건 평가에 진입하지 못했습니다.</li>
+            <li><strong>11월 10일과 16일의 50문항 중단.</strong> 11월 10일 D5 답변 근거 계약의 구조화 호출 2회와 11월 16일 기본 모델 2조건은 첫 문항에서 ZDR 경로 제약으로 중단됐습니다. 11월 10일 별도 JSON 모드 시도는 Supervisor 호출이 성공했지만 Voyage-4 임베딩에서 실패해 채점 0/50이었습니다. Gemini 4 Carbon도 적격 ZDR 경로 0개로 사전 점검에서 중단됐습니다.</li>
+          </ul>
+        </details>
+        -->
+        </div>
+
+        <p class="evaluation-footnote">팀과 개인 실험 결과는 같은 질문을 쓰더라도 코드·검색·공급자·반복 수가 달랐습니다. 프로젝트 사이트에서는 검증된 예시 질문으로 에이전트를 실행할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">개선 과정</p>
+          <h2 id="approach-title">검색한 근거가 답변으로<br>이어지는 과정 추적</h2>
+        </div>
+        <p>관련 문서가 검색돼도 질문이 지정한 조건과 일치해야 답변에 쓸 수 있습니다. 실패 지점을 찾기 위해 검색 후보, 근거 판정, 최종 인용을 따로 비교했습니다.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case">
+          <h3>원문에 있는 숫자의 의미 확인</h3>
+          <p>연평균 급여를 묻는 질문에 비용 산정 예시의 임금 수치를 답했습니다. 질문에서 요구한 단위와 원문의 값이 쓰인 용도를 비교하는 검사를 따로 실험했습니다.</p>
+        </article>
+        <article class="case">
+          <h3>검색 후보와 최종 인용을 따로 측정</h3>
+          <p>검색 보강 실험에서 정답 후보를 찾은 문항은 21/25에서 22/25로 늘었고, 최종 답변이 정답 근거를 인용한 문항은 16/25에서 13/25로 줄었습니다. 두 지표를 함께 보니 검색과 답변 검증을 따로 손볼 이유가 드러났습니다.</p>
+        </article>
+      </div>
+      <div class="evidence-media">
+        <figure>
+          <a class="figure-link" href="/demo/assets/portfolio-workflow.png" target="_blank" rel="noopener noreferrer" aria-label="전체 워크플로우 원본 이미지 새 탭에서 열기">
+            <img src="/demo/assets/portfolio-workflow.png" width="1024" height="997" loading="lazy" decoding="async" alt="Supervisor가 검색 에이전트, 작성 에이전트, 검증 에이전트를 조율하고 승인 대기 후 담당자 결정으로 재개하는 구조">
+            <span aria-hidden="true">원본 보기 ↗</span>
+          </a>
+          <figcaption>
+            <h3>LangGraph 전체 워크플로우</h3>
+            <p>Supervisor가 검색과 근거 판정, 초안 작성, 검증을 조율합니다. 검증을 통과한 초안은 관리자 승인에서 멈추며, 체크포인트에 저장한 상태를 담당자 결정으로 재개합니다.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="figure-link" href="/demo/assets/portfolio-langfuse.png" target="_blank" rel="noopener noreferrer" aria-label="Langfuse 트레이스 원본 이미지 새 탭에서 열기">
+            <img src="/demo/assets/portfolio-langfuse.png" width="1256" height="900" loading="lazy" decoding="async" alt="Langfuse 타임라인에서 검색과 근거 판정을 두 번 실행하고 답변 수정 후 DRAFT_UNCHANGED로 종결된 30.02초 실행">
+            <span aria-hidden="true">원본 보기 ↗</span>
+          </a>
+          <figcaption>
+            <h3>Langfuse 트레이스 · 초안 수정 실패 분석</h3>
+            <p>단일 실행 30.02초 중 LLM 호출이 붙은 단계가 약 25.7초, 검색은 약 2.9초였습니다. 검색 2회와 검증 재시도 1회 뒤에도 수정 초안이 나아지지 않아 <code>DRAFT_UNCHANGED</code>로 종결됐습니다.</p>
+            <a class="button secondary trace-link" href="https://jp.cloud.langfuse.com/project/cmx0l6c8e0007ad0jxhhnqzqe/traces/37e20bd4e777a9b308578b86ac6f3428" target="_blank" rel="noopener noreferrer">Langfuse JP 실행 트레이스 <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section contribution" id="contribution" aria-labelledby="contribution-title">
+      <div class="wrap contribution-grid">
+        <div>
+          <p class="section-label">맡은 역할</p>
+          <h2 id="contribution-title">윤태현</h2>
+          <p>백엔드 개발 · 서비스 통합</p>
+        </div>
+        <dl>
+          <div>
+            <dt>RAG 근거 검증</dt>
+            <dd>질문의 요구사항별로 근거를 판정하고, 초안의 주장마다 검색 문서의 인용 ID를 연결하는 계약을 구현했습니다. 직접 인용 문구를 원문과 대조하는 검증 경로도 테스트했습니다.</dd>
+          </div>
+          <div>
+            <dt>답변 평가와 관측</dt>
+            <dd>Langfuse에 단계별 실행과 평가 점수를 연결했습니다. 동결 평가에서 정답 근거 인용, 과잉 거절, 무관 질문의 안전 보류를 나눠 변경 효과를 확인했습니다.</dd>
+          </div>
+          <div>
+            <dt>백엔드 워크플로우 구현</dt>
+            <dd>FastAPI 업무 API를 LangGraph에 연결해 지적사항 입력에서 기준 매핑, 조치안 생성, 근거 검증, 담당자 승인까지 실행 흐름을 구현했습니다. Supabase PostgreSQL 체크포인트에 승인 대기 상태를 저장하고, 승인 API가 같은 실행을 재개해 결과서와 이력을 이어가도록 연결했습니다.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>SecuBridge · AI휴먼 7기</span>
+    <div class="footer-controls">
+      <div class="theme" role="group" aria-label="화면 모드">
+        <button type="button" data-theme-choice="light" aria-pressed="true">라이트</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">다크</button>
+      </div>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

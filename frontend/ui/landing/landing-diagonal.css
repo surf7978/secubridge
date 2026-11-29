@@ -1,0 +1,288 @@
+.diagonal{--accent:#b7a2ff;--ink:#0c0d11;overflow-x:hidden}
+.scene-rail{position:fixed;z-index:20;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid #5a5a6a;background:#14161ed9;backdrop-filter:blur(14px);border-radius:8px}.scene-rail a{display:flex;align-items:center;gap:10px;color:#9fa7b5;font-size:11px;padding:7px 9px;border-radius:5px}.scene-rail a span{font:11px ui-monospace,monospace;color:#a99bc7}.scene-rail a b{font-weight:600}.scene-rail a:hover,.scene-rail a[aria-current=step]{background:#3a3550;color:#fff}.diagonal-v2 .scene-rail a:hover,.diagonal-v2 .scene-rail a[aria-current=step]{background:#294161}.diagonal-v3 .scene-rail a:hover,.diagonal-v3 .scene-rail a[aria-current=step]{background:#285149}
+.diagonal .site-head{position:relative;z-index:10}
+.diagonal .journey-hero{text-align:left;position:relative;z-index:1}
+.diagonal .journey-hero h1{font-size:clamp(41px,4vw,60px)}
+.diagonal .journey-hero>p:not(.eyebrow){margin:0;color:#aeb6c5}
+.diagonal .journey-universe{margin:22px 0 0;width:min(610px,100%);height:380px}
+.diagonal .journey-next{margin-top:14px}
+.diagonal .journey-body{position:relative;z-index:2;background:none}
+.diagonal .journey-copy h2{font-size:clamp(32px,2.5vw,40px)}
+.diagonal .journey-copy>p:not(.eyebrow){font-size:14px}
+.diagonal .journey-index{font-size:11px;margin-top:24px}
+.diagonal .fusion-note{min-height:480px}
+.diagonal .note-page{padding:28px 31px}
+.diagonal .note-page h2{font-size:clamp(26px,2.2vw,36px);margin:22px 0 10px}
+.diagonal .note-page p{font-size:13px;line-height:1.6}
+.diagonal .note-page code{margin:10px 0 16px}
+.diagonal .journey-compare{width:min(1380px,calc(100% - 72px));max-width:none;margin:0 auto;padding:72px 0 90px;gap:33px}
+.diagonal .journey-compare .compare-intro h2{font-size:clamp(36px,3.1vw,48px);margin:10px 0}
+.diagonal .journey-compare .compare-intro>p:not(.eyebrow){max-width:620px}
+.diagonal .journey-compare .fusion-slider,.diagonal .change-explainer{width:min(1180px,100%)}
+.diagonal .slider-view{height:350px}
+.diagonal .slider-side{padding:35px 46px}
+.diagonal .slider-side.after{padding-left:calc(50% + 28px)}
+.diagonal .slider-side code{font-size:clamp(15px,1.3vw,18px);line-height:1.55;margin:25px 0 10px}
+.diagonal .slider-side p{font-size:13px}
+.diagonal .slider-side.before{background:linear-gradient(135deg,#24203f,#362b4f)}
+.diagonal .slider-side.after{background:linear-gradient(135deg,#143047,#164e69)}
+.diagonal .slider-side.before mark{color:#e5b7ff;border-color:#e5b7ff}
+.diagonal .slider-side.after mark{color:#8deaff;border-color:#8deaff}
+.diagonal .slider-line{background:#d3c4ff}
+.diagonal .slider-line span{background:#292548;border-color:#c7b7ff}
+.diagonal .slider-control{background:#1b2030}
+.diagonal .change-explainer{margin-top:0;border-color:#536079;background:#1b2030}
+.diagonal .journey-compare>.primary-btn{margin-top:0}
+.diagonal-v1{background:#0c0d11}
+.diagonal-v1 .journey-hero{width:61%;padding:58px 0 60px max(50px,calc((100vw - 1320px)/2))}
+.diagonal-v1 .journey-hero h1{max-width:650px}
+.diagonal-v1 .journey-body{width:54%;margin:-330px 0 0 auto;display:flex;flex-direction:column;padding:0 max(48px,calc((100vw - 1370px)/2)) 80px 0;gap:20px}
+.diagonal-v1 .journey-copy{order:2;padding:0 8px;max-width:650px}
+.diagonal-v1 .journey-copy h2{font-size:29px;max-width:none;margin:8px 0}
+.diagonal-v1 .journey-copy>p:not(.eyebrow){margin:0}
+.diagonal-v1 .journey-index{display:none}
+.diagonal-v1 .fusion-note{order:1;transform:rotate(1deg)}
+.diagonal-v1 .journey-compare{border-top:1px solid #393a4e}
+.diagonal-v1 .journey-compare .slider-side.before{background:linear-gradient(130deg,#2c2244,#3a2d59)}
+.diagonal-v1 .journey-compare .slider-side.after{background:linear-gradient(130deg,#0c3a55,#155271)}
+.diagonal-v2{background:#10121a}
+.diagonal-v2 .journey-hero{min-height:740px;padding:95px max(60px,calc((100vw - 1320px)/2)) 110px;background:radial-gradient(circle at 25% 48%,#222840,#10121a 55%)}
+.diagonal-v2 .journey-hero h1 em{color:#9fc7ff}
+.diagonal-v2 .journey-hero .eyebrow{color:#9fc7ff}
+.diagonal-v2 .journey-universe{position:absolute;right:max(60px,calc((100vw - 1320px)/2));top:60px;width:46%;height:510px;opacity:.94;background:radial-gradient(circle,#26365c,#131725 66%)}
+.diagonal-v2 .journey-hero h1,.diagonal-v2 .journey-hero>p:not(.eyebrow),.diagonal-v2 .journey-hero .eyebrow{max-width:46%;position:relative;z-index:2}
+.diagonal-v2 .journey-next{position:absolute;bottom:130px;left:max(60px,calc((100vw - 1320px)/2))}
+.diagonal-v2 .journey-body{display:grid;grid-template-columns:.53fr 1fr;gap:4vw;padding:30px max(60px,calc((100vw - 1320px)/2)) 120px;margin-top:-150px;align-items:center}
+.diagonal-v2 .journey-copy{background:#1c2232;border:1px solid #3c4862;padding:38px;box-shadow:12px 12px 0 #090b11}
+.diagonal-v2 .journey-copy h2{font-size:33px}
+.diagonal-v2 .fusion-note{transform:rotate(-1.5deg);background:#202638;border-color:#6b7792}
+.diagonal-v2 .note-page{background:linear-gradient(145deg,#dce5f3,#bdcbe0)}
+.diagonal-v2 .note-tabs button.active{background:#c2d5ef;border-color:#c2d5ef}
+.diagonal-v2 .journey-compare{border-top:1px solid #3a4763}
+.diagonal-v2 .slider-side.before{background:linear-gradient(130deg,#3c2b49,#412a43)}
+.diagonal-v2 .slider-side.after{background:linear-gradient(130deg,#103955,#185575)}
+.diagonal-v3{background:#0d1010}
+.diagonal-v3 .journey-hero{padding:75px max(60px,calc((100vw - 1320px)/2)) 70px;min-height:620px;display:flex;flex-direction:column;align-items:flex-end;text-align:left;background:radial-gradient(circle at 70% 55%,#203b37,#0d1010 58%)}
+.diagonal-v3 .journey-hero h1,.diagonal-v3 .journey-hero>p:not(.eyebrow),.diagonal-v3 .journey-hero .eyebrow{width:46%;margin-left:auto;position:relative;z-index:2}
+.diagonal-v3 .journey-hero h1 em{color:#9de2ce}
+.diagonal-v3 .journey-hero .eyebrow{color:#9de2ce}
+.diagonal-v3 .journey-universe{position:absolute;left:max(45px,calc((100vw - 1380px)/2));top:65px;width:46%;height:500px;background:radial-gradient(circle,#203d3b,#111b1c 67%)}
+.diagonal-v3 .journey-next{width:46%;margin-top:25px}
+.diagonal-v3 .journey-body{display:grid;grid-template-columns:1fr .65fr;gap:6vw;padding:10px max(60px,calc((100vw - 1320px)/2)) 125px;background:linear-gradient(180deg,#111c1b,#0d1010)}
+.diagonal-v3 .journey-copy{grid-column:2;grid-row:1;align-self:center}
+.diagonal-v3 .fusion-note{grid-column:1;grid-row:1;transform:rotate(1.5deg);background:#1e302e;border-color:#4c7169}
+.diagonal-v3 .note-page{background:linear-gradient(145deg,#e1e9db,#cbdaca)}
+.diagonal-v3 .note-tabs button.active{background:#c6dfce;border-color:#c6dfce}
+.diagonal-v3 .journey-compare{border-top:1px solid #43645c}
+.diagonal-v3 .slider-side.before{background:linear-gradient(130deg,#4a3031,#643d3a)}
+.diagonal-v3 .slider-side.after{background:linear-gradient(130deg,#164543,#1b665b)}
+.diagonal-v3 .slider-side.before mark{color:#ffbeaa;border-color:#ffbeaa}
+.diagonal-v3 .slider-side.after mark{color:#a2f5ca;border-color:#a2f5ca}
+.diagonal-v3 .journey-compare .eyebrow{color:#9de2ce}
+.diagonal-v3 .journey-compare>.primary-btn{background:#a8e6cc}
+@media(max-width:1080px){.diagonal-v1 .journey-hero{width:100%;padding:50px 30px 30px}.diagonal-v1 .journey-body{width:min(720px,90%);margin:0 0 0 auto;padding:0 30px 65px 0}.diagonal-v2 .journey-hero,.diagonal-v3 .journey-hero{min-height:0;padding:55px 30px;display:block}.diagonal-v2 .journey-hero h1,.diagonal-v2 .journey-hero>p:not(.eyebrow),.diagonal-v2 .journey-hero .eyebrow,.diagonal-v3 .journey-hero h1,.diagonal-v3 .journey-hero>p:not(.eyebrow),.diagonal-v3 .journey-hero .eyebrow{max-width:100%;width:auto}.diagonal-v2 .journey-universe,.diagonal-v3 .journey-universe{position:relative;inset:auto;width:min(610px,100%);height:390px}.diagonal-v2 .journey-next,.diagonal-v3 .journey-next{position:static;width:auto}.diagonal-v2 .journey-body,.diagonal-v3 .journey-body{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:30px}.diagonal-v3 .journey-copy,.diagonal-v3 .fusion-note{grid-column:auto;grid-row:auto}.diagonal .journey-compare{width:calc(100% - 60px)}}
+@media(max-width:700px){.diagonal .journey-hero h1{font-size:39px}.diagonal-v1 .journey-hero,.diagonal-v2 .journey-hero,.diagonal-v3 .journey-hero{padding:42px 20px 25px}.diagonal .journey-universe,.diagonal-v2 .journey-universe,.diagonal-v3 .journey-universe{height:330px;margin:20px auto 0}.diagonal-v1 .journey-body,.diagonal-v2 .journey-body,.diagonal-v3 .journey-body{width:100%;display:flex;flex-direction:column;gap:30px;margin:0;padding:20px 20px 60px}.diagonal-v1 .journey-copy{order:0}.diagonal-v1 .fusion-note{order:1}.diagonal .fusion-note{width:100%;min-height:500px;transform:none}.diagonal .journey-compare{width:calc(100% - 36px);padding:55px 0 65px}.diagonal .journey-compare .compare-intro h2{font-size:36px}.diagonal .slider-view{height:315px}.diagonal .slider-side{padding:25px 15px}.diagonal .slider-side.after{padding-left:calc(50% + 7px)}.diagonal .slider-side code{font-size:10px;line-height:1.55;margin:27px 0 12px}.diagonal .slider-side p{font-size:10px}.diagonal .slider-head{font-size:9px}.diagonal .slider-control{padding:15px;gap:8px}.diagonal .slider-control label{font-size:11px}}
+@media(max-width:700px){.scene-rail{top:auto;bottom:9px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;padding:4px}.scene-rail a{gap:4px;padding:7px 8px}.scene-rail a b{font-size:10px}}
+/* Selected concept: Evidence Atelier refinements */
+.diagonal-v2{background:#0d1423}
+.diagonal-v2 .site-head{height:96px;background:#101827;border-color:#385071}
+.diagonal-v2 .site-head img{transform:scale(1.48);transform-origin:left center}
+.diagonal-v2 .journey-hero{background:radial-gradient(circle at 67% 42%,#243c66 0,#17243d 37%,#0d1423 76%)}
+.diagonal-v2 .journey-universe{background:transparent;border:0;border-radius:0;overflow:visible}
+.diagonal-v2 .journey-universe .orbit{border-color:#82b3fa83}
+.diagonal-v2 .journey-universe .orbit-two{border-color:#b3a1ff8c}
+.diagonal-v2 .journey-universe .brand-halo{background:radial-gradient(circle,#5d75bd52,#334a8133 52%,transparent 72%)}
+.diagonal-v2 .journey-body{grid-template-columns:.62fr 1fr;gap:3vw}
+.diagonal-v2 .journey-copy{background:#192a45;border-color:#587197;box-shadow:10px 10px 0 #080d18;padding:30px}
+.diagonal-v2 .journey-copy .eyebrow{color:#a8ccff}
+.diagonal-v2 .fusion-note{min-height:425px;max-width:700px;background:#253653;border-color:#8ca4c7;box-shadow:9px 11px 0 #080d18}
+.diagonal-v2 .note-top{padding-bottom:13px;color:#c1d4ef}
+.diagonal-v2 .note-tabs button{padding:9px 16px;background:#344865;border-color:#6d82a4;color:#e3eeff}
+.diagonal-v2 .note-tabs button.active{background:#d7e7ff;border-color:#d7e7ff;color:#17304f}
+.diagonal-v2 .note-page{padding:22px 29px;background:linear-gradient(145deg,#eef6ff,#d8e9fc);color:#172943;box-shadow:inset 0 0 40px #a3c3ec45}
+.diagonal-v2 .note-kicker{padding-top:15px;color:#365f91;border-color:#9ab2d0}
+.diagonal-v2 .note-page h2{font-size:30px;margin:14px 0 8px}
+.diagonal-v2 .note-page p{margin:7px 0;font-size:12px;color:#3d526f}
+.diagonal-v2 .note-page code{padding:13px 16px;margin:8px 0 13px;background:#1a3352;color:#eaf5ff}
+.diagonal-v2 .note-foot{padding-top:10px;border-color:#a8bfdb;color:#52709a}
+.diagonal-v2 .journey-compare{border-top-color:#52739d}
+.diagonal-v2 .journey-compare .eyebrow{color:#9ccaff}
+.diagonal-v2 .journey-compare .fusion-slider,.diagonal-v2 .change-explainer{width:min(980px,100%)}
+.diagonal-v2 .fusion-slider{border-color:#7891b6}
+.diagonal-v2 .slider-view{height:330px}
+.diagonal-v2 .slider-side{padding:26px 34px}
+.diagonal-v2 .slider-side.before{background:linear-gradient(135deg,#352858,#504074)}
+.diagonal-v2 .slider-side.after{background:linear-gradient(135deg,#155077,#18719c)}
+.diagonal-v2 .slider-side code{font-size:19px;line-height:1.46;margin:20px 0 8px}
+.diagonal-v2 .slider-side p{font-size:12px}
+.diagonal-v2 .slider-side.before::after,.diagonal-v2 .slider-side.after::after{position:absolute;right:28px;bottom:24px;font:700 11px ui-monospace,monospace;letter-spacing:.1em;padding:7px 10px;border:1px solid #ffffff69;color:#f3edff}
+.diagonal-v2 .slider-side.before::after{content:'DIRECT TEXT'}
+.diagonal-v2 .slider-side.before::after{left:28px;right:auto}
+.diagonal-v2 .slider-side.after::after{content:'VALUE BINDING';color:#dcf9ff}
+.diagonal-v2 .slider-side.before mark{color:#f1c3ff;border-color:#f1c3ff}
+.diagonal-v2 .slider-side.after mark{color:#9df2ff;border-color:#9df2ff}
+.diagonal-v2 .slider-control,.diagonal-v2 .change-explainer{background:#1c2c46}
+.diagonal-v2 .journey-compare>.primary-btn{background:#b2d5ff;color:#0b2444}
+@media(max-width:700px){.diagonal-v2 .site-head{height:79px}.diagonal-v2 .site-head img{transform:scale(1.22)}.diagonal-v2 .journey-universe .orbit{transform:rotate(-26deg) scaleX(1.32)}.diagonal-v2 .journey-universe .orbit-two{transform:rotate(38deg) scaleX(1.48)}.diagonal-v2 .journey-body{grid-template-columns:1fr}.diagonal-v2 .fusion-note{min-height:420px;max-width:none}.diagonal-v2 .note-page{padding:22px 19px}.diagonal-v2 .slider-view{height:300px}.diagonal-v2 .slider-side{padding:23px 13px}.diagonal-v2 .slider-side code{font-size:10px;line-height:1.55}.diagonal-v2 .slider-side.before::after,.diagonal-v2 .slider-side.after::after{right:9px;bottom:11px;font-size:8px;padding:4px}.diagonal-v2 .slider-side.before::after{left:9px;right:auto}}
+/* Seamless dark canvas and contextual comparison */
+.diagonal-v2{background:#0c0d11}
+.diagonal-v2 .site-head{background:#0c0d11;border-bottom:0}
+.diagonal-v2 .journey-hero{background:#0c0d11}
+.diagonal-v2 .journey-next{bottom:220px;z-index:4}
+.diagonal-v2 .journey-body{background:#0c0d11}
+.diagonal-v2 .journey-universe .brand-halo{background:radial-gradient(circle,#3e4d8a5c,#222d5733 54%,transparent 73%)}
+.diagonal-v2 .journey-copy{background:#1b1d27;border-color:#484d62}
+.diagonal-v2 .journey-copy h2{font-size:clamp(15px,1.75vw,25px);max-width:none;white-space:nowrap;letter-spacing:-.045em}
+.diagonal-v2 .fusion-note{background:#252633;border-color:#6f7089}
+.diagonal-v2 .note-tabs button{background:#38394b;border-color:#77758e}
+.diagonal-v2 .note-tabs button.active{background:#dcd8ea;border-color:#dcd8ea;color:#29263a}
+.diagonal-v2 .note-page{background:linear-gradient(145deg,#f0eef5,#dedcea);color:#252536}
+.diagonal-v2 .note-page h2{font-size:clamp(16px,1.85vw,27px);white-space:nowrap;letter-spacing:-.045em}
+.diagonal-v2 .note-page p{color:#4c4d61}
+.diagonal-v2 .note-page code{background:#292a3c}
+.diagonal-v2 .note-kicker{color:#5a5689}
+.code-insight{display:none;position:absolute;right:30px;top:77px;width:200px;border-left:2px solid #c7b8ff;padding:0 0 0 15px;color:#f6f2ff;text-align:left}
+.code-insight strong{display:block;font-size:12px;margin-bottom:9px;letter-spacing:.03em}
+.code-insight span{display:block;font-size:11px;line-height:1.75;color:#e0dded}
+.diagonal-v2 .fusion-slider.show-before .slider-side.before .code-insight,.diagonal-v2 .fusion-slider.show-after .slider-side.after .code-insight{display:block}
+.diagonal-v2 .slider-side.before .code-insight{right:135px}
+.diagonal-v2 .slider-side.after .code-insight{border-color:#9df2ff;color:#e5fcff}
+.diagonal-v2 .slider-side.after .code-insight span{color:#d1eff5}
+@media(max-width:700px){.diagonal-v2 .journey-next{position:static}.diagonal-v2 .journey-copy h2{font-size:clamp(13px,3.6vw,16px)}.diagonal-v2 .note-page h2{font-size:clamp(14px,4vw,18px)}.diagonal-v2 .code-insight{top:auto;bottom:36px;right:10px!important;width:135px;padding-left:9px}.diagonal-v2 .code-insight strong{font-size:9px;margin-bottom:3px}.diagonal-v2 .code-insight span{font-size:8px;line-height:1.4}}
+/* Selected concept: final spacing pass */
+.diagonal-v2 .journey-universe{top:22px}
+.diagonal-v2 .slider-side{padding-left:57px}
+.diagonal-v2 .code-insight{width:230px;top:69px;padding-left:19px;border-left-width:3px}
+.diagonal-v2 .code-insight strong{font-size:15px;margin-bottom:12px}
+.diagonal-v2 .code-insight span{font-size:14px;line-height:1.8}
+.diagonal-v2 .slider-side.before .code-insight{right:120px}
+@media(max-width:700px){.diagonal-v2 .journey-universe{top:auto}.diagonal-v2 .slider-side{padding-left:20px}.diagonal-v2 .code-insight{top:auto;bottom:33px;width:140px;padding-left:10px}.diagonal-v2 .code-insight strong{font-size:11px;margin-bottom:4px}.diagonal-v2 .code-insight span{font-size:10px;line-height:1.45}}
+/* Selected concept: orbit and reveal composition */
+.diagonal-v2 .journey-universe{right:max(120px,calc((100vw - 1320px)/2 + 55px))}
+.diagonal-v2 .journey-universe .orbit-two{display:none}
+.diagonal-v2 .journey-universe .orbit-one{inset:15%;transform:rotate(-18deg) scaleX(1.36);border-color:#8ba6df8f}
+.diagonal-v2 .journey-body{padding-bottom:55px}
+.diagonal-v2 .journey-compare{border-top:0;padding-top:48px}
+.diagonal-v2 .code-insight{width:310px;right:150px;top:91px;padding:16px 20px;background:#13263dba;border:1px solid #94b6db8c;border-left:3px solid #c7b8ff;border-radius:7px}
+.diagonal-v2 .slider-side.before .code-insight{right:150px;background:#282340d1}
+.diagonal-v2 .slider-side.after .code-insight{border-left-color:#9df2ff}
+@media(max-width:1080px){.diagonal-v2 .journey-universe{right:auto}}
+@media(max-width:700px){.diagonal-v2 .journey-universe .orbit-one{inset:18%;transform:rotate(-18deg) scaleX(1.27)}.diagonal-v2 .journey-body{padding-bottom:35px}.diagonal-v2 .journey-compare{padding-top:38px}.diagonal-v2 .code-insight,.diagonal-v2 .slider-side.before .code-insight{width:140px;right:10px!important;top:auto;bottom:35px;padding:8px 9px}.diagonal-v2 .code-insight strong{font-size:10px;margin-bottom:4px}.diagonal-v2 .code-insight span{font-size:9px}}
+/* Restore the approved orbit and line-note shapes; keep their new positions. */
+.diagonal-v2 .journey-universe .orbit-one{inset:17%;transform:rotate(-26deg) scaleX(1.45);border-color:#82b3fa83}
+.diagonal-v2 .journey-universe .orbit-two{display:block;inset:26%;transform:rotate(38deg) scaleX(1.7);border-color:#b3a1ff8c}
+.diagonal-v2 .code-insight,.diagonal-v2 .slider-side.before .code-insight,.diagonal-v2 .slider-side.after .code-insight{background:transparent;border:0;border-left:3px solid #c7b8ff;border-radius:0;padding:0 0 0 19px}
+.diagonal-v2 .slider-side.after .code-insight{border-left-color:#9df2ff}
+@media(max-width:700px){.diagonal-v2 .journey-universe .orbit-one{inset:18%;transform:rotate(-26deg) scaleX(1.32)}.diagonal-v2 .journey-universe .orbit-two{inset:26%;transform:rotate(38deg) scaleX(1.48)}.diagonal-v2 .code-insight,.diagonal-v2 .slider-side.before .code-insight,.diagonal-v2 .slider-side.after .code-insight{padding-left:10px}}
+/* Scientific, dreamlike orbital display for the selected concept. */
+.diagonal-v2 .journey-universe>.orbit,.diagonal-v2 .journey-universe>.stage-label{display:none}
+.diagonal-v2 .journey-universe{isolation:isolate}
+.cosmos-diagram{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.diagonal-v2 .journey-universe .brand-halo{z-index:2;filter:drop-shadow(0 0 35px #5778d477)}
+.cosmos-measure{fill:none;stroke:#8c9fdc35;stroke-width:1;stroke-dasharray:2 10}
+.cosmos-axis{fill:none;stroke:#a9b4eb5c;stroke-width:1;stroke-dasharray:3 6}
+.cosmos-orbit{fill:none;stroke:url(#orbit-spectrum);stroke-width:1.5;opacity:.68}
+.cosmos-orbit.b{opacity:.4}
+.cosmos-orbit-trace{fill:none;stroke:#b7dcff;stroke-width:2;stroke-linecap:round;stroke-dasharray:18 1600;opacity:.9;animation:orbitTrace 18s linear infinite}
+.cosmos-star{fill:#b6d4ff;opacity:.58;animation:starPulse 4.5s ease-in-out infinite alternate}
+.cosmos-star.s1{animation-delay:1.4s;fill:#b8a8ff}.cosmos-star.s2{animation-delay:2.7s;fill:#91e6ff}
+@keyframes orbitTrace{to{stroke-dashoffset:-1618}}@keyframes starPulse{to{opacity:.16}}
+.cosmos-node{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;transform:translate(-12px,-50%);border:0;padding:6px;background:transparent;color:#d9e4ff;text-align:left;white-space:nowrap}
+.cosmos-node.reverse{flex-direction:row-reverse;transform:translate(calc(-100% + 12px),-50%)}
+.cosmos-node .node-dot{display:block;width:13px;height:13px;flex:none;border:3px solid #c7d9ff;border-radius:50%;background:#3465b8;box-shadow:0 0 0 4px #7c9af71d,0 0 15px #a7b8ff}
+.cosmos-node .node-text{font-size:11px;font-weight:700;letter-spacing:.03em;text-shadow:0 2px 8px #05070c}
+.cosmos-node:hover .node-dot,.cosmos-node.active .node-dot,.cosmos-node:focus-visible .node-dot{background:#b8ebff;border-color:#fff;box-shadow:0 0 0 6px #8abaff3b,0 0 24px #a7e7ff}
+.cosmos-node:hover .node-text,.cosmos-node.active .node-text{color:#fff}
+.cosmos-node:focus-visible{outline:2px solid #b8ebff;outline-offset:3px;border-radius:20px}
+.cosmos-status{position:absolute;z-index:3;left:50%;bottom:13px;transform:translateX(-50%);min-width:300px;text-align:center;color:#a9b6d7;font:11px Pretendard,system-ui,sans-serif;letter-spacing:.05em}
+.diagonal-v2 .slider-side.before{padding-left:76px}
+@media(max-width:700px){.cosmos-node{gap:5px;padding:3px;transform:translate(-9px,-50%)}.cosmos-node.reverse{transform:translate(calc(-100% + 9px),-50%)}.cosmos-node .node-dot{width:10px;height:10px;border-width:2px}.cosmos-node .node-text{font-size:9px}.cosmos-status{bottom:6px;min-width:0;width:100%;padding:0 10px;font-size:9px}.diagonal-v2 .slider-side.before{padding-left:27px}}
+@media(prefers-reduced-motion:reduce){.cosmos-orbit-trace,.cosmos-star{animation:none}.cosmos-orbit-trace{opacity:.45}}
+/* Galactic depth replaces the sparse orbital illustration. */
+.diagonal-v2 .journey-universe::before{content:'';position:absolute;inset:-5%;z-index:0;background:none center/cover no-repeat;opacity:.88;filter:saturate(1.13) contrast(1.08);mask-image:radial-gradient(ellipse at center,#000 34%,#000e 55%,transparent 78%);animation:nebulaDrift 26s ease-in-out infinite alternate;pointer-events:none}
+.diagonal-v2 .journey-universe::after{content:'';position:absolute;inset:24%;z-index:1;border-radius:50%;background:radial-gradient(circle,#080c19b8 0,#10152c8c 42%,transparent 72%);pointer-events:none}
+@keyframes nebulaDrift{to{transform:scale(1.055) rotate(1.5deg)}}
+.diagonal-v2 .journey-universe .brand-halo{width:33%;background:none;filter:drop-shadow(0 0 27px #050914);z-index:3}
+.diagonal-v2 .cosmos-diagram{z-index:2}
+.diagonal-v2 .cosmos-measure{opacity:.14}
+.diagonal-v2 .cosmos-axis{opacity:.15}
+.diagonal-v2 .cosmos-orbit{opacity:.22;stroke-width:1}
+.diagonal-v2 .cosmos-orbit.b{opacity:.12}
+.diagonal-v2 .cosmos-orbit-trace{opacity:.42;stroke-width:1.6}
+.diagonal-v2 .cosmos-star{opacity:.2}
+.diagonal-v2 .cosmos-node .node-dot{width:11px;height:11px;border-width:2px;background:#a2d5ff;border-color:#e7f5ff;box-shadow:0 0 0 5px #8eacff25,0 0 19px #a4deff}
+.diagonal-v2 .cosmos-node .node-text{opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s}
+.diagonal-v2 .cosmos-node:hover .node-text,.diagonal-v2 .cosmos-node:focus-visible .node-text,.diagonal-v2 .cosmos-node.active .node-text{opacity:1;transform:none}
+.diagonal-v2 .cosmos-status{color:#d9d8ee;font-size:12px;text-shadow:0 2px 10px #02040a}
+@media(max-width:700px){.diagonal-v2 .journey-universe::before{inset:-2%;mask-image:radial-gradient(ellipse at center,#000 26%,#000d 50%,transparent 76%)}.diagonal-v2 .journey-universe .brand-halo{width:41%}.diagonal-v2 .cosmos-status{font-size:9px}.diagonal-v2 .cosmos-node .node-dot{width:9px;height:9px}}
+@media(prefers-reduced-motion:reduce){.diagonal-v2 .journey-universe::before{animation:none}.diagonal-v2 .cosmos-node .node-text{transition:none}}
+/* Keep a space hint without turning the security site into an astronomy page. */
+.diagonal-v2 .journey-universe::before{inset:0;background:radial-gradient(ellipse 48% 42% at 50% 50%,#3a44776b 0,#1a203e47 48%,transparent 100%),radial-gradient(circle at 68% 31%,#6887c424 0,transparent 25%),radial-gradient(circle at 25% 72%,#9c78c91c 0,transparent 27%);filter:none;mask-image:none;opacity:1;animation:none}
+.diagonal-v2 .journey-universe::after{display:none}
+.diagonal-v2 .journey-universe .brand-halo{width:40%;filter:drop-shadow(0 0 22px #385bc069)}
+.diagonal-v2 .cosmos-orbit{opacity:.48}
+.diagonal-v2 .cosmos-orbit.b{opacity:.28}
+.diagonal-v2 .cosmos-orbit-trace{opacity:.5}
+.diagonal-v2 .cosmos-star{opacity:.32}
+.diagonal-v2 .journey-compare .fusion-slider,.diagonal-v2 .change-explainer{width:min(900px,100%)}
+.diagonal-v2 .slider-view{height:265px}
+.diagonal-v2 .slider-side{padding-top:22px;padding-bottom:16px}
+.diagonal-v2 .slider-side code{font-size:18px;line-height:1.35;margin:13px 0 5px}
+.diagonal-v2 .slider-side.before::after,.diagonal-v2 .slider-side.after::after{display:none}
+.diagonal-v2 .code-insight{top:72px;width:260px;right:100px}
+.diagonal-v2 .slider-side.before .code-insight{right:100px}
+@media(max-width:700px){.diagonal-v2 .journey-universe .brand-halo{width:48%}.diagonal-v2 .slider-view{height:230px}.diagonal-v2 .slider-side{padding-top:19px}.diagonal-v2 .slider-side code{font-size:10px;line-height:1.35;margin:12px 0 5px}.diagonal-v2 .code-insight,.diagonal-v2 .slider-side.before .code-insight{top:auto;bottom:25px;width:128px;right:8px!important}}
+/* Wide tilted planetary rings, with the interaction nodes pinned to each ellipse. */
+.diagonal-v2 .cosmos-ring-shadow{fill:none;stroke:#080d20;stroke-width:25;opacity:.75;filter:drop-shadow(0 0 9px #839ee355)}
+.diagonal-v2 .cosmos-orbit{stroke:url(#orbit-spectrum);stroke-width:13;opacity:.72}
+.diagonal-v2 .cosmos-orbit.b{opacity:.58}
+.diagonal-v2 .cosmos-ring-rim{fill:none;stroke:#e2efff;stroke-width:1.7;opacity:.62}
+.diagonal-v2 .cosmos-ring-rim.b{opacity:.43}
+.diagonal-v2 .cosmos-orbit-trace{stroke-width:3;opacity:.68}
+@media(max-width:700px){.diagonal-v2 .cosmos-ring-shadow{stroke-width:20}.diagonal-v2 .cosmos-orbit{stroke-width:10}.diagonal-v2 .cosmos-ring-rim{stroke-width:1.3}}
+/* One planetary ring: its far half sits behind the logo, near half crosses in front. */
+.diagonal-v2 .cosmos-ring-shadow.b,.diagonal-v2 .cosmos-orbit.b,.diagonal-v2 .cosmos-ring-rim.b{display:none}
+.diagonal-v2 .cosmos-ring-shadow.a{stroke-width:19;opacity:.48}
+.diagonal-v2 .cosmos-orbit.a{stroke-width:9;opacity:.65}
+.diagonal-v2 .cosmos-ring-rim.a{stroke-width:1.2;opacity:.56}
+.diagonal-v2 .cosmos-front-ring{position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible;pointer-events:none;mask-image:linear-gradient(90deg,#000 0%,#000 35%,transparent 46%,transparent 56%,#000 69%,#000 100%)}
+.diagonal-v2 .cosmos-front-ring path{fill:none;stroke-linecap:round}
+.diagonal-v2 .front-ring-shadow{stroke:#080d22;stroke-width:20;opacity:.78;filter:drop-shadow(0 0 8px #8fb9ff66)}
+.diagonal-v2 .front-ring-body{stroke:#76b5ef;stroke-width:10;opacity:.78}
+.diagonal-v2 .front-ring-rim{stroke:#d9edff;stroke-width:1.5;opacity:.7}
+.diagonal-v2 .journey-universe .brand-halo{isolation:isolate;width:38%}
+.diagonal-v2 .journey-universe .brand-halo::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 24%,#344b7caa,#151d36 53%,#070c19 76%);box-shadow:inset -10px -14px 24px #050815,0 0 32px #536eaf4d}
+.diagonal-v2 .cosmos-node{z-index:5}
+.diagonal-v2 .cosmos-node .node-dot{width:15px;height:15px;border:0;border-radius:0;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);background:#d5ecff;filter:drop-shadow(0 0 6px #a2d7ff)}
+.diagonal-v2 .cosmos-node:hover .node-dot,.diagonal-v2 .cosmos-node.active .node-dot,.diagonal-v2 .cosmos-node:focus-visible .node-dot{background:#fff;filter:drop-shadow(0 0 11px #b4e4ff)}
+.diagonal-v2 .cosmos-status{z-index:5}
+@media(max-width:700px){.diagonal-v2 .cosmos-node .node-dot{width:12px;height:12px}.diagonal-v2 .journey-universe .brand-halo{width:46%}}
+/* Restore the second ring and place the planet between the rear rings and front arc. */
+.diagonal-v2 .cosmos-ring-shadow.b,.diagonal-v2 .cosmos-orbit.b,.diagonal-v2 .cosmos-ring-rim.b{display:block}
+.diagonal-v2 .cosmos-ring-shadow.b{stroke-width:14;opacity:.45}
+.diagonal-v2 .cosmos-orbit.b{stroke-width:7;opacity:.5}
+.diagonal-v2 .cosmos-ring-rim.b{stroke-width:1;opacity:.4}
+.diagonal-v2 .journey-universe .brand-halo{top:47%;width:35%}
+.diagonal-v2 .journey-universe .brand-halo::before{width:96%;background:radial-gradient(circle at 32% 25%,#263b6b 0%,#142246 48%,#080e24 78%,transparent 82%);box-shadow:inset -12px -17px 22px #050916,0 0 33px #516eaf5c}
+.diagonal-v2 .journey-universe .brand-halo img{width:82%;height:82%}
+.diagonal-v2 .cosmos-front-ring{mask-image:none}
+.diagonal-v2 .cosmos-node .node-dot{width:10px;height:10px;border:2px solid #e4efff;border-radius:50%;clip-path:none;background:#9bc8ff;box-shadow:0 0 0 3px #9bc8ff2a,0 0 13px #83b7ff;filter:none}
+.diagonal-v2 .cosmos-node:hover .node-dot,.diagonal-v2 .cosmos-node.active .node-dot,.diagonal-v2 .cosmos-node:focus-visible .node-dot{background:#fff;border-color:#fff;box-shadow:0 0 0 5px #9bc8ff33,0 0 18px #a5d8ff;filter:none}
+@media(max-width:700px){.diagonal-v2 .cosmos-node .node-dot{width:9px;height:9px}}
+@media(max-width:700px){.diagonal-v2 .journey-universe .brand-halo{width:43%}}
+.diagonal-v2 .front-ring-shadow.b{stroke-width:14;opacity:.72}
+.diagonal-v2 .front-ring-body.b{stroke:#a3a6e8;stroke-width:5;opacity:.42}
+.diagonal-v2 .cosmos-orbit-trace{display:none}
+.diagonal-v2 .cosmos-orbit.a,.diagonal-v2 .cosmos-orbit.b{stroke:#76b5ef;stroke-width:10;opacity:.78}
+.diagonal-v2 .cosmos-ring-shadow.a,.diagonal-v2 .cosmos-ring-shadow.b{stroke-width:20;opacity:.78}
+.diagonal-v2 .cosmos-ring-rim.a,.diagonal-v2 .cosmos-ring-rim.b{stroke:#d9edff;stroke-width:1.5;opacity:.7}
+.diagonal-v2 .front-ring-shadow.b{stroke-width:20;opacity:.78}
+.diagonal-v2 .front-ring-body.b{stroke:#76b5ef;stroke-width:10;opacity:.78}
+.diagonal-v2 .front-ring-rim.b{stroke:#d9edff;stroke-width:1.5;opacity:.7}
+.diagonal-v2 .journey-universe .cosmos-brand-overlay{position:absolute;z-index:5;left:50%;top:47%;width:28.7%;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none}
+.diagonal-v2 .journey-universe .brand-halo img{animation:none}
+@media(max-width:700px){.diagonal-v2 .journey-universe .cosmos-brand-overlay{width:35.3%}}
+.diagonal-v2 .front-ring-rim.b{stroke-width:1;opacity:.55}
+@keyframes brandFloatSubtle{50%{transform:translateY(-3px)}}
+.diagonal-v2 .journey-universe .brand-halo img{animation:brandFloatSubtle 9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.diagonal-v2 .journey-universe .brand-halo img{animation:none}}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#171a21"><meta name="description" content="시큐브릿지 — 진단과 근거, 조치 기록을 연결하는 개발보안 작업 공간">
+ <title>시큐브릿지 · 보안 작업 공간</title>
+ <script src="/demo/assets/theme.js?v=12"></script>
+ <link rel="stylesheet" href="/demo/assets/style.css?v=4"><link rel="stylesheet" href="/demo/assets/themes.css?v=1"><link rel="stylesheet" href="/demo/assets/brand.css?v=1"><link rel="stylesheet" href="/demo/assets/bridge-art.css?v=2"><script defer src="/demo/assets/app.js?v=7"></script><link rel="stylesheet" href="/demo/assets/account.css?v=2"><script defer src="/demo/assets/account.js?v=2"></script>
+<script type="module" src="/demo/assets/bridge-interaction.mjs?v=9"></script>
+<link rel="stylesheet" href="/demo/assets/workflow.css?v=6"><script type="module" src="/demo/assets/workflow.mjs?v=6"></script>
+<link rel="stylesheet" href="/demo/assets/experience.css?v=2"><script type="module" src="/demo/assets/experience.mjs?v=10"></script>
+<link rel="stylesheet" href="/demo/assets/spectral-sculpture.css?v=11"><script type="module" data-spectral-sculpture src="/demo/assets/spectral-sculpture.mjs?v=14"></script>
+<link rel="stylesheet" href="/demo/assets/workspace-tour.css?v=1"><script type="module" src="/demo/assets/workspace-tour.mjs?v=9"></script>
+<link rel="stylesheet" href="/demo/assets/brand-refinement.css?v=1">
+<link rel="stylesheet" href="/demo/assets/main-presentation.css?v=5">
+<link rel="stylesheet" href="/demo/assets/password-dashboard.css?v=8"></head>
+<body>
+<svg class="svg-defs" aria-hidden="true"><defs>
+<symbol id="bridge" viewBox="0 0 32 32"><path d="M5 24V10m22 14V10M5 21h22M5 10c3 0 4 8 11 8s8-8 11-8M10 16v5m6-3v3m6-5v5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Z M14 3v6h5M8 13h8M8 17h5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5v16M3 3c4 0 6 0 9 2 3-2 5-2 9-2v16c-4 0-6 0-9 2-3-2-5-2-9-2Z"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14a8.7 8.7 0 0 1-10.6-10.5A8.9 8.9 0 1 0 20.5 14Z"/></symbol>
+</defs></svg>
+<aside class="sidebar">
+ <a class="brand" href="/" aria-label="시큐브릿지 소개 화면"><img class="brand-image theme-logo-dark" src="/demo/assets/secubridge-logo.png" width="1536" height="1024" alt="SecuBridge 시큐브릿지" decoding="async" fetchpriority="high"><img class="brand-image theme-logo-light" src="/demo/assets/secubridge-logo-light.png" width="1536" height="1024" alt="SecuBridge 시큐브릿지" decoding="async" fetchpriority="high"></a>
+ <div class="workspace"><span class="project-icon">P<span></span></span><div><strong title="공공 SI 프로젝트">공공 SI 프로젝트</strong><small title="개발보안 워크스페이스">개발보안 워크스페이스</small></div><span class="workspace-key">01</span></div>
+ <nav aria-label="주 메뉴">
+  <span class="nav-label">WORKSPACE</span>
+  <button class="nav-item active" data-view="overview" aria-current="page" title="대시보드" aria-label="대시보드"><svg><use href="#grid"/></svg><span>대시보드</span><span class="nav-active-dot"></span></button>
+  <button class="nav-item" data-view="findings" title="진단 지적사항" aria-label="진단 지적사항"><svg><use href="#shield"/></svg><span>진단 지적사항</span><span class="nav-count">03</span></button>
+  <button class="nav-item" data-view="sources" title="근거 라이브러리" aria-label="근거 라이브러리"><svg><use href="#book"/></svg><span>근거 라이브러리</span></button>
+  <button class="nav-item" data-view="reports" title="조치결과서" aria-label="조치결과서"><svg><use href="#file"/></svg><span>조치결과서</span></button>
+  <button class="nav-item" data-view="workflow" title="조치 작업 공간" aria-label="조치 작업 공간"><svg><use href="#code"/></svg><span>조치 작업 공간</span></button>
+  <a class="nav-item approval-link" href="/approval" title="담당자 승인" aria-label="담당자 승인" style="text-decoration:none;color:inherit"><svg><use href="#check"/></svg><span>담당자 승인</span></a>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="guide-card"><span class="guide-mark" aria-hidden="true"><img class="guide-logo theme-logo-dark" src="/demo/assets/secubridge-logo.png" width="1536" height="1024" alt="" decoding="async"><img class="guide-logo theme-logo-light" src="/demo/assets/secubridge-logo-light.png" width="1536" height="1024" alt="" decoding="async"></span><span class="guide-kicker">START HERE</span><strong>처음이라도,<br>가볍게 시작해요.</strong><p>필요한 기능을 하나씩,<br>직접 눌러보며 익혀보세요.</p><button id="guide-button">함께 둘러보기 <span>↗</span></button></div>
+  <div class="profile"><span class="avatar" id="sidebar-profile-avatar">G</span><div><strong id="sidebar-profile-name">게스트</strong><small id="sidebar-profile-role">샘플 둘러보기</small></div><span class="profile-dot"></span></div>
+ </div>
+</aside>
+<div class="app-shell">
+ <header class="topbar">
+  <div class="breadcrumb"><svg><use href="#grid"/></svg><span>공공 SI 프로젝트</span><svg class="crumb-chevron"><use href="#chevron"/></svg><b id="breadcrumb-current">대시보드</b></div>
+  <div class="topbar-right"><div class="theme-control" role="group" aria-label="화면 모드"><button type="button" data-theme-choice="light" aria-label="라이트 모드" aria-pressed="true" title="라이트 모드"><svg aria-hidden="true"><use href="#sun"/></svg><span>라이트</span></button><button type="button" data-theme-choice="dark" aria-label="다크 모드" aria-pressed="false" title="다크 모드"><svg aria-hidden="true"><use href="#moon"/></svg><span>다크</span></button></div><span class="demo-pill"><i></i> Demo workspace</span><span class="header-divider"></span><div class="account-guest" id="account-guest"><a data-account-link="login" href="/login">로그인</a><a class="account-signup" data-account-link="signup" href="/signup">회원가입</a></div><details class="account-menu" id="account-menu" hidden><summary aria-label="내 계정 메뉴"><span class="header-avatar" id="account-avatar">U</span><span class="account-caret" aria-hidden="true">⌄</span></summary><div class="account-popover"><div class="account-identity"><strong id="account-display-name"></strong><small id="account-display-email"></small></div><button type="button" id="member-activity-open" hidden>회원 활동 기록</button><a id="account-profile-link" data-account-link="account" href="/account">내 계정</a><a id="account-logout" href="/signout-with-chatgpt?return_to=%2Fdemo" target="_top">로그아웃</a></div></details></div>
+ </header>
+ <main>
+  <div class="page-heading">
+   <div><div class="eyebrow"><span class="eyebrow-line"></span> PROJECT OVERVIEW <span class="project-version">/ 01</span></div><h1 id="page-title">프로젝트 보안 현황<span class="title-dot">.</span></h1><p id="page-description">흩어진 지적사항을 정리하고, 근거 있는 조치로 연결하세요.</p></div>
+   <button class="primary" id="upload-button"><svg><use href="#plus"/></svg>진단 자료 추가</button>
+  </div>
+  <section id="overview-content" aria-label="프로젝트 현황">
+   <div class="project-banner">
+    <div class="banner-content"><div class="banner-eyebrow"><span class="pulse-dot"></span> NEXT TO REVIEW <span>SQL-001</span></div><h2>확실한 근거에서,<br>안전한 코드로.</h2><p>SQL 삽입 취약점의 수정 방향을 먼저 확인하세요.</p><button id="next-action">조치 검토 시작 <svg><use href="#arrow"/></svg></button></div>
+    <div class="banner-art"><div class="bridge-stage"><svg xmlns="http://www.w3.org/2000/svg" id="spectrum-bridge" viewBox="0 0 420 250" width="420" height="250" role="group" aria-label="꼭짓점을 움직이는 스펙트럼 브릿지" aria-describedby="bridge-instructions" fill="none">
+ <style>.vertex-hit{fill:transparent}.vertex-aura,.vertex-ring,.vertex-center{opacity:0}.vertex-dot{stroke:#e4eeff;stroke-opacity:.5;stroke-width:.45}</style>
+ <defs>
+  <linearGradient id="bridge-spectrum" x1="36" y1="120" x2="390" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#43e6ff"/><stop offset=".17" stop-color="#65a8ff"/><stop offset=".36" stop-color="#b18aff"/><stop offset=".54" stop-color="#fb87c1"/><stop offset=".7" stop-color="#ffa66b"/><stop offset=".84" stop-color="#f4df79"/><stop offset="1" stop-color="#92e9b4"/></linearGradient>
+  <linearGradient id="bridge-spectrum-back" x1="195" y1="80" x2="374" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#5ad9ff"/><stop offset=".35" stop-color="#9584ff"/><stop offset=".65" stop-color="#ff8fc2"/><stop offset="1" stop-color="#ffbd7b"/></linearGradient>
+  <radialGradient id="bridge-halo"><stop stop-color="#7276ed" stop-opacity=".13"/><stop offset="1" stop-color="#7276ed" stop-opacity="0"/></radialGradient>
+  <filter id="bridge-soft-light" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <pattern id="bridge-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" stroke="#8393b0" stroke-opacity=".13" stroke-width=".7"/></pattern>
+ </defs>
+ <ellipse cx="218" cy="127" rx="190" ry="112" fill="url(#bridge-halo)"/>
+ <rect x="28" y="24" width="365" height="195" fill="url(#bridge-grid)" opacity=".6"/>
+ <g class="bridge-fill"><path data-geometry="rearFill" d="M197.00 49.00Q283.50 141.50 370.00 80.00L370.00 152.00L197.00 135.00Z" fill="url(#bridge-spectrum-back)" fill-opacity=".035"/><path data-geometry="frontFill" d="M52.00 86.00Q138.50 185.50 225.00 117.00L225.00 207.00L52.00 172.00Z" fill="url(#bridge-spectrum)" fill-opacity=".045"/></g>
+ <path data-geometry="edges" d="M52.00 86.00L197.00 49.00 M197.00 49.00L370.00 80.00 M370.00 80.00L225.00 117.00 M225.00 117.00L52.00 86.00 M52.00 172.00L197.00 135.00 M197.00 135.00L370.00 152.00 M370.00 152.00L225.00 207.00 M225.00 207.00L52.00 172.00 M52.00 86.00L52.00 172.00 M197.00 49.00L197.00 135.00 M370.00 80.00L370.00 152.00 M225.00 117.00L225.00 207.00" stroke="url(#bridge-spectrum)" stroke-opacity=".6" stroke-width=".95"/>
+ <path data-geometry="struts" d="M66.42 101.42L66.42 174.92 M211.42 63.35L211.42 136.42 M80.83 114.50L80.83 177.83 M225.83 75.56L225.83 137.83 M95.25 125.25L95.25 180.75 M240.25 85.63L240.25 139.25 M109.67 133.67L109.67 183.67 M254.67 93.56L254.67 140.67 M124.08 139.75L124.08 186.58 M269.08 99.35L269.08 142.08 M138.50 143.50L138.50 189.50 M283.50 103.00L283.50 143.50 M152.92 144.92L152.92 192.42 M297.92 104.51L297.92 144.92 M167.33 144.00L167.33 195.33 M312.33 103.89L312.33 146.33 M181.75 140.75L181.75 198.25 M326.75 101.13L326.75 147.75 M196.17 135.17L196.17 201.17 M341.17 96.22L341.17 149.17 M210.58 127.25L210.58 204.08 M355.58 89.18L355.58 150.58" stroke="url(#bridge-spectrum)" stroke-opacity=".28" stroke-width=".75"/>
+ <path data-geometry="ribbons" d="M81.00 78.60Q167.50 176.70 254.00 109.60 M110.00 71.20Q196.50 167.90 283.00 102.20 M139.00 63.80Q225.50 159.10 312.00 94.80 M168.00 56.40Q254.50 150.30 341.00 87.40" stroke="url(#bridge-spectrum-back)" stroke-opacity=".25" stroke-width=".7"/>
+ <path data-geometry="rear" d="M197.00 49.00Q283.50 141.50 370.00 80.00" stroke="url(#bridge-spectrum-back)" stroke-opacity=".8" stroke-width="1.15"/>
+ <path data-geometry="front" d="M52.00 86.00Q138.50 185.50 225.00 117.00" stroke="url(#bridge-spectrum)" stroke-width="1.6"/>
+ <g id="bridge-vertices"><g class="bridge-vertex" data-vertex="0" transform="translate(52 86)" role="button" tabindex="0" aria-label="1번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#57dfff"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#57dfff" r="3.2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="1" transform="translate(197 49)" role="button" tabindex="0" aria-label="2번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#8ba7ff"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#8ba7ff" r="2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="2" transform="translate(370 80)" role="button" tabindex="0" aria-label="3번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#a6edc6"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#a6edc6" r="3.2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="3" transform="translate(225 117)" role="button" tabindex="0" aria-label="4번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#ff9fc3"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#ff9fc3" r="3.2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="4" transform="translate(52 172)" role="button" tabindex="0" aria-label="5번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#58d3eb"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#58d3eb" r="2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="5" transform="translate(197 135)" role="button" tabindex="0" aria-label="6번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#afa3ff"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#afa3ff" r="2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="6" transform="translate(370 152)" role="button" tabindex="0" aria-label="7번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#e7da90"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#e7da90" r="2"/><circle class="vertex-center" r="1.1"/></g><g class="bridge-vertex" data-vertex="7" transform="translate(225 207)" role="button" tabindex="0" aria-label="8번 꼭짓점, 방향키로 이동" aria-pressed="false" style="--vertex-color:#ffad87"><circle class="vertex-hit" r="18"/><circle class="vertex-aura" r="11"/><circle class="vertex-ring" r="8"/><circle class="vertex-dot" fill="#ffad87" r="2"/><circle class="vertex-center" r="1.1"/></g></g>
+</svg>
+
+<span id="bridge-instructions" class="sr-only">꼭짓점을 드래그하거나 방향키로 이동하세요. 손을 놓거나 Escape를 누르면 원래 형태로 돌아갑니다.</span><span class="bridge-interaction-hint">꼭짓점을 드래그해 보세요</span><span class="art-caption">EVIDENCE → REMEDIATION</span></div></div>
+    <div class="banner-index"><span>검토 대기</span><strong>02<span>건</span></strong><span class="banner-index-note">샘플 지적사항</span></div>
+   </div>
+   <div class="metrics">
+    <article class="metric"><div class="metric-label"><span>전체 지적사항</span><svg><use href="#list"/></svg></div><div class="metric-value"><strong>03</strong><span>건</span></div><p>프로젝트 내 진단 항목</p></article>
+    <article class="metric"><div class="metric-label"><span>조치 검토 중</span><svg><use href="#clock"/></svg></div><div class="metric-value"><strong>02</strong><span>건</span><span class="metric-status amber">검토 필요</span></div><p>수정 방향 확인 대기</p></article>
+    <article class="metric"><div class="metric-label"><span>초안 작성</span><svg><use href="#file"/></svg></div><div class="metric-value"><strong>01</strong><span>건</span><span class="metric-status blue">초안</span></div><p>담당자 검토 전</p></article>
+    <article class="metric"><div class="metric-label"><span>재검사 확인</span><svg><use href="#check"/></svg></div><div class="metric-value"><strong>00</strong><span>/ 03건</span></div><p><span class="tiny-dot"></span>재검사 미실시</p></article>
+   </div>
+  </section>
+  <section class="panel findings-panel" id="findings-content" aria-labelledby="findings-title">
+   <div class="section-heading"><div class="heading-inline"><h2 id="findings-title">진단 지적사항</h2><span class="count-badge">03</span></div><span class="section-caption"><span class="tiny-dot"></span> 샘플 데이터</span></div>
+   <div class="table-tools">
+    <div class="filter-tabs" aria-label="지적사항 상태 필터"><button class="selected" data-filter="all" aria-pressed="true">전체<span>3</span></button><button data-filter="review" aria-pressed="false">검토 중<span>2</span></button><button data-filter="draft" aria-pressed="false">초안 작성<span>1</span></button></div>
+    <div class="table-search-tools"><label class="search-box"><svg><use href="#search"/></svg><input id="search-input" placeholder="지적사항, 파일명 검색" aria-label="지적사항 검색"><kbd>/</kbd></label><label class="risk-control"><svg><use href="#filter"/></svg><select id="risk-filter" aria-label="위험도 필터"><option value="all">모든 위험도</option><option value="high">높음</option><option value="medium">보통</option></select><span aria-hidden="true">⌄</span></label></div>
+   </div>
+   <div class="table-scroll"><table><thead><tr><th class="checkbox-cell"><input type="checkbox" id="select-all" class="checkbox" aria-label="표시된 지적사항 전체 선택"></th><th>지적사항 <span class="sort-mark">↓</span></th><th>위험도</th><th>조치 상태</th><th>근거 확인</th><th>재검사</th><th class="row-action-cell"><span class="sr-only">상세 열기</span></th></tr></thead><tbody id="finding-rows"></tbody></table></div>
+   <div id="empty-state" class="empty-state" hidden><span class="empty-icon"><svg><use href="#search"/></svg></span><strong>검색 결과가 없습니다</strong><p>다른 검색어를 입력하거나 필터를 초기화해 주세요.</p><button class="secondary" id="reset-filter">필터 초기화</button></div>
+   <footer class="table-footer"><div><span id="result-count">3개 항목</span><span class="footer-divider"></span><span id="selection-count" aria-live="polite">선택한 항목 없음</span></div><button class="selection-download" id="download-selected" disabled><svg><use href="#download"/></svg>선택 결과서</button></footer>
+  </section>
+  <section id="overview-bottom" class="workflow-strip" aria-label="보안 조치 프로세스"><div class="workflow-intro"><span class="eyebrow">THE PROCESS</span><h2>모든 조치를<br>하나의 흐름으로.</h2></div><ol class="workflow-steps"><li class="current"><span class="step-number">01</span><div><strong>진단 확인</strong><small>지적사항 정리</small></div></li><li><span class="step-number">02</span><div><strong>근거 검토</strong><small>공식 기준 확인</small></div></li><li><span class="step-number">03</span><div><strong>수정 · 재검사</strong><small>담당자 검증</small></div></li><li><span class="step-number">04</span><div><strong>결과서 작성</strong><small>조치 이력 기록</small></div></li></ol></section>
+  <section class="panel secondary-view" id="sources-content" hidden><div class="section-heading"><div class="heading-inline"><h2>근거 라이브러리</h2><span class="subtle-badge">준비 중</span></div><span class="section-caption">EVIDENCE LIBRARY</span></div><div class="source-empty"><div class="library-illustration" aria-hidden="true"><span></span><span><svg><use href="#book"/></svg></span><span></span></div><span class="eyebrow">A SOURCE FOR EVERY DECISION</span><h2>신뢰할 수 있는 조치의 시작.</h2><p>문서명부터 개정판, 적용 항목과 페이지까지.<br>각 조치에 연결된 공식 근거를 한곳에서 확인하는 공간입니다.</p><button class="primary" id="source-guide">근거 확인 항목 <svg><use href="#arrow"/></svg></button><div class="source-disclaimer">현재 연결된 공식 문서가 없어 근거는 미확인 상태입니다.</div></div></section>
+  <section class="reports-layout secondary-view" id="reports-content" hidden><div class="report-preview"><div class="report-masthead"><span>SecuBridge.</span><span>REMEDIATION REPORT</span></div><div class="report-document"><span class="eyebrow">공공 SI 프로젝트 / SAMPLE</span><h2>개발보안<br>조치결과서<span>.</span></h2><p>진단 지적사항 및 보안 조치 검토 초안</p><div class="report-rule"></div><div class="report-summary"><span>진단 항목<strong>03건</strong></span><span>공식 근거<strong>미확인</strong></span><span>재검사<strong>미실시</strong></span></div><div class="report-document-note"><svg><use href="#file"/></svg><span>담당자 검토 전 · UI 데모 샘플<br>실제 코드 수정 및 보안 적합 판정을 의미하지 않습니다.</span></div></div><div class="report-document-footer"><span>SECUBRIDGE / PROJECT 01</span><span>01</span></div></div><aside class="report-actions"><span class="eyebrow">EXPORT DOCUMENT</span><h2>검토 내용을<br>하나의 기록으로.</h2><p>샘플 지적사항 3건의 수정 방향과<br>재검사 확인 항목을 정리했습니다.</p><div class="export-format"><span class="file-format">MD</span><div><strong>Markdown 문서</strong><small>UTF-8 · 편집 가능한 초안</small></div><svg><use href="#check"/></svg></div><button class="primary" id="download-report"><svg><use href="#download"/></svg>전체 샘플 초안 다운로드</button><p class="export-note">공식 근거 미확인 · 재검사 미실시 상태가<br>문서에 함께 기록됩니다.</p></aside></section>
+  <section id="workflow-content" hidden aria-label="서버 저장 조치 작업 공간"></section>
+  <section id="workflow-report-content" class="panel wf-report" hidden aria-label="업무 결과서 제출 준비 검사"><span class="eyebrow">SUBMISSION READINESS</span><h2>제출하기 전, 기록의 빈틈을 확인하세요.</h2><p id="wf-report-target">조치 작업 공간에서 업무 프로젝트를 선택하세요.</p><div class="wf-actions"><button class="primary" id="wf-inspect-report">제출 준비 검사</button><button class="secondary" id="wf-export-report">업무 결과서 초안 출력</button><button class="secondary" id="wf-open-workspace">조치 작업 공간 열기</button></div><div id="wf-report-results" aria-live="polite"></div></section>
+  <div class="demo-notice"><span class="notice-icon">i</span><span>대시보드·샘플 결과서는 예시 데이터입니다. 조치 작업 공간의 업무 기록은 서버에 별도로 저장되며, 실제 자동 재검사는 연결 전입니다.</span></div>
+  <footer class="page-footer"><span>SecuBridge<span class="footer-brand-dot">.</span><span class="footer-tagline">근거를 잇고, 보안을 기록하다.</span></span><span>SECURITY, WITH CLARITY. <span class="footer-version">v0.3</span></span></footer>
+ </main>
+</div>
+<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow" id="dialog-eyebrow">FINDING DETAIL</span><button class="icon-button" id="close-dialog" aria-label="닫기"><svg><use href="#close"/></svg></button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/demo/assets/member-activity.mjs?v=5"></script></body></html>

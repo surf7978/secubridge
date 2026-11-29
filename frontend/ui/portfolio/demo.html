@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="SecuBridge의 공식 개발보안 근거 검색과 AI 조치안 관리자 승인">
+  <title>SecuBridge · RAG 검색과 관리자 승인</title>
+  <link rel="icon" href="/demo/assets/secubridge-login-favicon.png">
+  <script src="/demo/assets/theme.js?v=12"></script>
+  <link rel="stylesheet" href="/demo/assets/themes.css?v=1">
+  <link rel="stylesheet" href="/demo/assets/portfolio-demo.css?v=3">
+  <script type="module" src="/demo/assets/portfolio-demo.mjs?v=8"></script>
+</head>
+<body data-public-preview="true">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="/portfolio" aria-label="SecuBridge 프로젝트 소개">
+        <img src="/demo/assets/secubridge-login-favicon.png" width="34" height="34" alt="">
+        SecuBridge
+      </a>
+      <div class="header-links">
+        <div class="theme-control" role="group" aria-label="화면 모드">
+          <button type="button" data-theme-choice="light" aria-pressed="true">라이트</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">다크</button>
+        </div>
+        <a class="intro-link" href="/portfolio">프로젝트 소개 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace wrap">
+    <nav class="workspace-menu" aria-label="체험 메뉴">
+      <a href="#search" data-view="search" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        RAG 검색
+      </a>
+      <a href="#approval" data-view="approval">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+        관리자 승인
+      </a>
+    </nav>
+
+    <main id="main">
+      <section id="search-panel" aria-labelledby="search-title">
+        <div class="page-heading">
+          <h1 id="search-title" tabindex="-1">RAG 검색</h1>
+          <p>검증된 예시 질문을 골라 근거 검색과 AI 조치안 생성을 체험하세요.</p>
+        </div>
+        <form id="search-form" class="panel">
+          <label for="question">개발보안 질문</label>
+          <textarea id="question" name="question" rows="3" minlength="3" maxlength="240" required>{{EXAMPLE_QUESTION}}</textarea>
+          <div class="actions">
+            <button type="submit" class="primary" id="search-button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              검색
+            </button>
+          </div>
+          <div class="evaluation-picker">
+            <label for="evaluation-question">예시 질문 · 동결 평가문 v2</label>
+            <select id="evaluation-question" disabled>
+              <option value="">평가문 선택</option>
+              {{EVALUATION_OPTIONS}}
+            </select>
+            <p class="metadata">선택한 질문을 위 입력란에 채웁니다. 검색을 누르면 실행됩니다.</p>
+          </div>
+        </form>
+        <dialog id="generation-dialog" aria-labelledby="generation-title" aria-describedby="generation-message">
+          <h2 id="generation-title">AI 초안 작성 중</h2>
+          <p id="generation-message">무료 LLM 호출해서 AI 초안 작성 중입니다, 첫 호출과 초안 작성에는 약 2~3분 걸립니다. 검색한 청크는 미리 확인할 수 있습니다.</p>
+          <p id="generation-status" role="status"></p>
+          <form method="dialog" class="actions">
+            <button class="primary" autofocus>검색한 청크 먼저 보기</button>
+          </form>
+        </dialog>
+        <p class="feedback" id="search-feedback" role="status"></p>
+        <div id="search-results" hidden>
+          <section class="panel" id="draft-card" aria-labelledby="draft-title" hidden>
+            <div class="panel-heading">
+              <h2 id="draft-title">AI 조치안</h2>
+              <span class="status-tag">에이전트 · 검증 완료</span>
+            </div>
+            <div class="actions panel-actions">
+              <a class="button primary" href="#approval">관리자 승인으로 이동 <span aria-hidden="true">→</span></a>
+            </div>
+            <ol class="claim-list" id="draft-claims"></ol>
+          </section>
+          <section class="panel" id="sources-card" aria-labelledby="sources-title">
+            <div class="panel-heading">
+              <h2 id="sources-title">검색 근거</h2>
+              <span id="search-timing" class="metadata"></span>
+            </div>
+            <ol class="source-list" id="search-sources"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section id="approval-panel" aria-labelledby="approval-title" hidden>
+        <div class="page-heading">
+          <h1 id="approval-title" tabindex="-1">관리자 승인</h1>
+          <p>관리자 역할로 생성된 초안의 근거를 검토하고 승인 또는 반려하세요.</p>
+        </div>
+        <p class="feedback" id="review-feedback" role="status"></p>
+        <section class="panel" id="review-card" aria-labelledby="review-title" hidden>
+          <div class="panel-heading">
+            <h2 id="review-title">AI 조치안 검토</h2>
+            <span id="review-status" class="status-tag" role="status"></span>
+          </div>
+          <div class="panel-actions">
+            <div class="actions" id="review-actions">
+              <button type="button" class="primary" id="approve-button">승인</button>
+              <button type="button" class="danger" id="reject-button">반려</button>
+            </div>
+            <button type="button" id="reset-review" hidden>새 조치안 검색</button>
+          </div>
+          <ol class="claim-list" id="review-claims"></ol>
+          <p class="metadata approval-note">체험 결정은 이 브라우저에서 생성한 초안에만 적용됩니다.</p>
+        </section>
+      </section>
+      <noscript>검색과 관리자 승인을 체험하려면 자바스크립트를 켜 주세요.</noscript>
+    </main>
+  </div>
+</body>
+</html>

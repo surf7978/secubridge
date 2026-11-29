@@ -1,0 +1,180 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/PretendardVariable.woff2") format("woff2");
+}
+body {
+  font-family:
+    "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Segoe UI",
+    "Malgun Gothic", sans-serif;
+  font-kerning: normal;
+  letter-spacing: -0.2px;
+}
+.sidebar .workspace {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  padding: 12px 10px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #252d3a, #202630);
+  position: relative;
+}
+.workspace .project-icon {
+  width: 28px;
+  height: 30px;
+  border-radius: 8px;
+}
+.workspace > div {
+  min-width: 0;
+}
+.workspace strong,
+.workspace small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.5;
+}
+.workspace strong {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.workspace small {
+  font-size: 10.5px;
+  margin-top: 3px;
+  letter-spacing: -0.1px;
+  color: #97a8c0;
+}
+.workspace .workspace-key {
+  display: none;
+}
+.sidebar .guide-card {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 10px 11px;
+  padding: 17px 15px;
+  margin: 0 3px 18px;
+  border: 1px solid #354353;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #222c3a, #1b222d);
+}
+.guide-card .guide-mark {
+  position: relative;
+  width: 42px;
+  height: 40px;
+  overflow: hidden;
+  margin: 0;
+  grid-column: 1;
+}
+.guide-logo {
+  position: absolute;
+  width: 88px;
+  max-width: none;
+  height: auto;
+  left: -23px;
+  top: -4px;
+  clip-path: inset(0 0 18px 0);
+}
+.guide-kicker {
+  grid-column: 2;
+  align-self: center;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 1.5px;
+  color: #9eb9d4;
+}
+.sidebar .guide-card strong {
+  grid-column: 1/-1;
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1.5;
+  letter-spacing: -0.55px;
+  color: #c3d0e2;
+}
+.sidebar .guide-card p {
+  grid-column: 1/-1;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: -0.1px;
+  margin: 0;
+  color: #92a7c2;
+}
+.guide-card #guide-button {
+  grid-column: 1/-1;
+  padding-top: 5px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #afcaee;
+}
+.page-heading h1 {
+  font-weight: 650;
+  letter-spacing: -1.2px;
+}
+.banner-content h2 {
+  font-weight: 550;
+  letter-spacing: -0.9px;
+}
+.section-heading h2,
+.wf-card summary {
+  font-weight: 600;
+  letter-spacing: -0.45px;
+}
+.page-heading p,
+.wf-top > p {
+  line-height: 1.75;
+}
+.eyebrow {
+  letter-spacing: 1.4px;
+}
+.nav-item {
+  font-weight: 500;
+  border-radius: 10px;
+  position: relative;
+}
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 4px;
+  background: linear-gradient(#83d6e6, #8f9be9);
+}
+.panel,
+.metrics {
+  border-radius: 15px;
+}
+.primary,
+.secondary {
+  font-weight: 550;
+}
+.sc-controls button {
+  font-weight: 500;
+  border-radius: 8px;
+}
+@media (max-width: 1250px) and (min-width: 1051px) {
+  .workspace strong {
+    font-size: 12px;
+  }
+  .workspace small {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 1050px) {
+  .sidebar .workspace {
+    display: none;
+  }
+  .sidebar .guide-card {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .page-heading h1 {
+    letter-spacing: -0.9px;
+  }
+}

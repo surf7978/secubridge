@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171a21"><title>담당자 승인 · SecuBridge</title>
+  <script src="/demo/assets/theme.js?v=11"></script>
+  <link rel="stylesheet" href="/demo/assets/themes.css?v=1">
+  <link rel="stylesheet" href="/demo/assets/remediation-approval.css?v=2">
+  <script defer src="/demo/assets/remediation-approval.js?v=2"></script>
+</head>
+<body>
+  <header class="approval-top"><a href="/demo" class="brand">SecuBridge<span>.</span></a><span>REMEDIATION REVIEW</span><a href="/demo">대시보드로 돌아가기 ↗</a></header>
+  <main class="approval-shell">
+    <section class="approval-intro"><span class="eyebrow">HUMAN APPROVAL</span><h1>초안을 확인하고<br>결정을 기록하세요.</h1><p>서버가 생성한 조치 초안을 검토하고, 승인 또는 반려를 기록합니다. 검토자 권한과 프로젝트 접근은 API가 확인합니다.</p></section>
+    <section class="approval-card" aria-labelledby="request-title">
+      <div class="card-heading"><span>01 / REQUEST</span><h2 id="request-title">지적사항 제출</h2></div>
+      <form id="remediation-form">
+        <label>검토자 Bearer 토큰<input id="reviewer-token" type="password" autocomplete="new-password" spellcheck="false" required placeholder="JWT · 이 브라우저 메모리에서만 사용"><small class="field-help">웹 계정 로그인과 API 토큰 발급은 아직 연결 전입니다. 서버에서 발급한 검토자 JWT가 필요합니다.</small></label>
+        <label>프로젝트 ID<input id="project-id" required maxlength="128" autocomplete="off"></label>
+        <label>작업 종류<select id="task"><option value="fix_plan">수정안 검토</option><option value="map_standard">공식 기준 매핑</option><option value="recheck_items">재검사 항목 정리</option></select></label>
+        <label>지적사항<textarea id="finding" required maxlength="4000" rows="4" placeholder="검토가 필요한 지적사항을 입력하세요."></textarea></label>
+        <label>관련 코드<textarea id="code" maxlength="8000" rows="5" placeholder="코드 분석이 필요한 경우 관련 코드만 입력하세요."></textarea></label>
+        <label class="check-row"><input id="code-required" type="checkbox"> 코드 분석 필수</label>
+        <button class="primary" id="submit-remediation" type="submit">조치 초안 요청</button>
+      </form>
+      <details class="import-pending">
+        <summary>기존 pending_approval 결과로 검토 시작</summary>
+        <label>remediation API 응답 JSON<textarea id="pending-json" rows="4" spellcheck="false" placeholder='{"status":"pending_approval","execution_id":"…","draft_id":"…"}'></textarea></label>
+        <button id="load-pending" class="secondary" type="button">대기 결과 불러오기</button>
+      </details>
+      <p class="privacy-note">토큰은 브라우저 저장소에 저장하지 않습니다. 이 화면은 같은 출처의 FastAPI로만 요청을 보냅니다.</p>
+    </section>
+    <section id="result" class="approval-card result-card" hidden aria-live="polite" aria-labelledby="result-title">
+      <div class="card-heading"><span>02 / REVIEW</span><h2 id="result-title">초안 검토</h2><span id="result-status" class="status"></span></div>
+      <div id="result-meta" class="result-meta"></div>
+      <div id="workflow-diagnostics" class="workflow-diagnostics" aria-label="Supervisor 및 G4 실행 상태" hidden></div>
+      <div id="claims" class="claims"></div>
+      <p id="decision-note" class="decision-note"></p>
+      <div id="decision-actions" class="decision-actions" hidden><button id="reject" class="secondary" type="button">반려</button><button id="approve" class="primary" type="button">승인</button></div>
+    </section>
+    <p id="message" role="status" aria-live="polite" class="message"></p>
+  </main>
+</body>
+</html>

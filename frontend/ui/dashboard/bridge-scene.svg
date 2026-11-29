@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" fill="none">
+ <defs>
+  <linearGradient id="deck" x1="106" y1="190" x2="506" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#0e749d"/><stop offset=".35" stop-color="#19c5dd" stop-opacity=".6"/><stop offset=".7" stop-color="#5263dc" stop-opacity=".55"/><stop offset="1" stop-color="#9675f5"/></linearGradient>
+  <linearGradient id="edge" x1="118" y1="210" x2="516" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#62eaff"/><stop offset=".45" stop-color="#92f1ff"/><stop offset=".75" stop-color="#818bff"/><stop offset="1" stop-color="#d4b8ff"/></linearGradient>
+  <linearGradient id="steel" x1="160" y1="82" x2="202" y2="204" gradientUnits="userSpaceOnUse"><stop stop-color="#b3f5ff"/><stop offset=".19" stop-color="#3ca5d2"/><stop offset=".62" stop-color="#203e6e"/><stop offset="1" stop-color="#557fb5"/></linearGradient>
+  <linearGradient id="steel-violet" x1="414" y1="22" x2="456" y2="144" gradientUnits="userSpaceOnUse"><stop stop-color="#e0ceff"/><stop offset=".25" stop-color="#917cdb"/><stop offset=".7" stop-color="#343c75"/><stop offset="1" stop-color="#646bbd"/></linearGradient>
+  <linearGradient id="cable" x1="150" y1="170" x2="451" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#43eaff"/><stop offset=".45" stop-color="#73c9ff"/><stop offset="1" stop-color="#c499ff"/></linearGradient>
+  <linearGradient id="deck-side" x1="160" y1="216" x2="510" y2="134" gradientUnits="userSpaceOnUse"><stop stop-color="#10334e"/><stop offset=".5" stop-color="#243956"/><stop offset="1" stop-color="#41366e"/></linearGradient>
+  <radialGradient id="cyan-glow"><stop stop-color="#00c2ed" stop-opacity=".21"/><stop offset="1" stop-color="#00c2ed" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-glow"><stop stop-color="#a67cff" stop-opacity=".19"/><stop offset="1" stop-color="#a67cff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="node"><stop stop-color="#fff"/><stop offset=".45" stop-color="#bbf5ff"/><stop offset="1" stop-color="#36cee9"/></radialGradient>
+  <filter id="light" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="shadow" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
+ </defs>
+ <!-- Ambient lighting and a quiet perspective field. -->
+ <ellipse cx="199" cy="151" rx="172" ry="132" fill="url(#cyan-glow)"/>
+ <ellipse cx="416" cy="117" rx="153" ry="119" fill="url(#violet-glow)"/>
+ <ellipse cx="306" cy="224" rx="183" ry="17" transform="rotate(-13 306 224)" fill="#060d20" opacity=".7" filter="url(#shadow)"/>
+ <g stroke="#6888b6" stroke-opacity=".1" stroke-width=".65">
+  <path d="m46 189 390-89m-363 108 390-89m-363 108 390-89m-363 108 390-89M100 155l139 98m-85-111 139 98m-85-111 139 98m-85-111 139 98m-85-111 139 98m-85-111 139 98"/>
+ </g>
+ <!-- Cast foundations and far bridge rail. -->
+ <path d="m130 175 34-8 49 33-35 8Z" fill="#13334c" stroke="#30627d" stroke-width=".7"/>
+ <path d="m130 175 48 33v10l-48-33Zm48 33 35-8v10l-35 8Z" fill="#15283e"/>
+ <path d="m385 115 34-8 49 33-35 8Z" fill="#292b51" stroke="#605982" stroke-width=".7"/>
+ <path d="m385 115 48 33v10l-48-33Zm48 33 35-8v10l-35 8Z" fill="#20263f"/>
+ <path d="m96 183 374-86" stroke="#5c95c6" stroke-width="1" opacity=".55"/>
+ <!-- Rear pylons. -->
+ <path d="m143 87 9 3v86l-9-5Z" fill="url(#steel)" stroke="#7de5f7" stroke-opacity=".45" stroke-width=".7"/>
+ <path d="m152 90 6-3v85l-6 4Z" fill="#1d3f62"/>
+ <path d="m143 87 6-4 9 4-6 3Z" fill="#b0efff"/>
+ <path d="m397 27 9 3v86l-9-5Z" fill="url(#steel-violet)" stroke="#c5a9fa" stroke-opacity=".5" stroke-width=".7"/>
+ <path d="m406 30 6-3v85l-6 4Z" fill="#35315b"/>
+ <path d="m397 27 6-4 9 4-6 3Z" fill="#dfcfff"/>
+ <path d="M147 94v70M401 34v70" stroke="url(#cable)" stroke-opacity=".6" stroke-width=".8"/>
+ <!-- Far suspension cable and hangers. -->
+ <path d="M152 90C222 165 336 130 406 30" stroke="url(#cable)" stroke-width="1.4"/>
+ <g id="rear-hangers" stroke="#60aad4" stroke-width=".8" stroke-opacity=".62"><path d="M174.23 109.25V167.95 M198.58 122.16V162.35 M224.50 129.01V156.40 M251.49 130.08V150.20 M279.00 125.62V143.88 M306.51 115.92V137.56 M333.50 101.23V131.36 M359.42 81.84V125.40 M383.77 58.00V119.81"/></g>
+ <path d="m99 182 53-92m254-60 65 68" stroke="url(#cable)" stroke-width="1.3" opacity=".65"/>
+ <!-- Glass deck, thickness and luminous front edge. -->
+ <path d="m100 185 370-85 44 30-370 85Z" fill="url(#deck)" fill-opacity=".8" stroke="#6bb6df" stroke-opacity=".45" stroke-width=".8"/>
+ <path d="m144 215 370-85v10l-370 85Z" fill="url(#deck-side)" stroke="#6172ac" stroke-opacity=".5" stroke-width=".6"/>
+ <path d="m100 185 44 30v10l-44-30Z" fill="#144161" stroke="#4292b1" stroke-opacity=".45" stroke-width=".6"/>
+ <path d="m144 215 370-85" stroke="url(#edge)" stroke-width="4" opacity=".45" filter="url(#light)"/>
+ <path d="m144 215 370-85" stroke="url(#edge)" stroke-width="1.8"/>
+ <path d="m104 184 367-84" stroke="#6cc5e6" stroke-width="1.1" opacity=".7"/>
+ <path d="m123 200 370-85" stroke="url(#edge)" stroke-width="1.2" stroke-dasharray="4 10" opacity=".65"/>
+ <path d="m124 198 6-2m112-23 6-2m111-24 6-2m111-23 6-2" stroke="#d3f9ff" stroke-width="2"/>
+ <!-- Structural frames, with separate illuminated faces. -->
+ <path d="m143 87 47 31 10-5-47-31Z" fill="#8dd9ee" stroke="#c1f7ff" stroke-width=".5"/>
+ <path d="m143 87 47 31v7l-47-31Z" fill="#28537a"/>
+ <path d="m397 27 47 31 10-5-47-31Z" fill="#b9a4ee" stroke="#eadbff" stroke-width=".5"/>
+ <path d="m397 27 47 31v7l-47-31Z" fill="#4c427b"/>
+ <path d="m185 119 9 3v86l-9-5Z" fill="url(#steel)" stroke="#8ceaff" stroke-opacity=".55" stroke-width=".7"/>
+ <path d="m194 122 6-5v86l-6 5Z" fill="#204773" stroke="#3e72aa" stroke-width=".5"/>
+ <path d="m185 119 6-5 9 3-6 5Z" fill="#c9f6ff"/>
+ <path d="m439 59 9 3v86l-9-5Z" fill="url(#steel-violet)" stroke="#d3bbff" stroke-opacity=".5" stroke-width=".7"/>
+ <path d="m448 62 6-5v86l-6 5Z" fill="#3e396b" stroke="#7b70ac" stroke-width=".5"/>
+ <path d="m439 59 6-5 9 3-6 5Z" fill="#edddff"/>
+ <path d="M189 128v68M443 68v68" stroke="url(#edge)" stroke-width="1" opacity=".75"/>
+ <!-- Near suspension cable. The matching hangers are generated on its curve. -->
+ <g id="front-hangers" stroke="url(#cable)" stroke-width=".85" stroke-opacity=".75"><path d="M216.23 139.25V198.41 M240.58 152.16V192.81 M266.50 159.01V186.86 M293.49 160.08V180.66 M321.00 155.62V174.34 M348.51 145.92V168.02 M375.50 131.23V161.82 M401.42 111.84V155.86 M425.77 88.00V150.27"/></g>
+ <path d="M194 120C264 195 378 160 448 60" stroke="url(#cable)" stroke-width="5" opacity=".22" filter="url(#light)"/>
+ <path d="M194 120C264 195 378 160 448 60" stroke="url(#cable)" stroke-width="1.9"/>
+ <path d="m145 214 49-94m254-60 65 68" stroke="url(#cable)" stroke-width="1.5" opacity=".8"/>
+ <!-- Optical junctions and small precision details. -->
+ <g filter="url(#light)"><circle cx="149" cy="86" r="7" fill="#36dfff" opacity=".65"/><circle cx="191" cy="117" r="7" fill="#56e1ff" opacity=".7"/><circle cx="403" cy="26" r="7" fill="#b89aff" opacity=".7"/><circle cx="445" cy="57" r="7" fill="#d0a7ff" opacity=".7"/></g>
+ <circle cx="149" cy="86" r="3" fill="url(#node)"/><circle cx="191" cy="117" r="3.4" fill="url(#node)"/>
+ <circle cx="403" cy="26" r="3" fill="#d0b5ff" stroke="#f2eaff" stroke-width=".6"/><circle cx="445" cy="57" r="3.4" fill="#cfb2ff" stroke="#f2eaff" stroke-width=".6"/>
+ <circle cx="220" cy="196" r="3" fill="#94f2ff"/><circle cx="414" cy="152" r="3" fill="#c6b9ff"/>
+ <path d="M220 207v18l-31 10m225-72v20l27 10" stroke="#7c99c9" stroke-width=".65" stroke-opacity=".5"/>
+ <g font-family="Consolas,monospace" font-size="8" letter-spacing="1.5"><text x="119" y="248" fill="#73c8e5">SOURCE</text><text x="447" y="205" fill="#b7a5e8">ACTION</text></g>
+ <g stroke="#7393bd" stroke-opacity=".32" stroke-width=".7"><path d="M74 154v-10h10M534 152v10h-10"/><path d="M276 247h41m-20-3v6"/></g>
+</svg>

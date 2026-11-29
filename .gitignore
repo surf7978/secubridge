@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.next/
+.vercel/
+data/*.jsonl
+data/corpus/
+data/emb_api/
+data/ocr_cache/
+evals/dataset_v2.jsonl

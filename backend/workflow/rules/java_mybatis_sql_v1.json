@@ -1,0 +1,44 @@
+{
+  "id": "java-mybatis-sql-v1",
+  "required_fields": {
+    "finding": ["title","description","before_code","code_version"],
+    "proposal": ["reason","conditions","after_code","application_reason","retest_items"],
+    "actual": ["code","code_version","code_hash","change_summary"],
+    "retest": ["performed_at","performed_by","tool","tool_version","result","artifact_id","target_version","target_hash"],
+    "approval": ["reviewer","approved_at","target_version","content_hash","note"],
+    "source": ["title","edition","section","source_path"]
+  },
+  "source_locations": {"pdf":["page"],"html":["source_url"],"md":["source_url"],"default":["source_url"]},
+  "environment_questions": {
+    "technologies.Java":"Java의 사용 버전을 확인해 주세요.",
+    "technologies.Spring":"Spring의 버전 또는 미사용 여부를 확인해 주세요.",
+    "technologies.eGovFrame":"전자정부프레임워크의 버전 또는 미사용 여부를 확인해 주세요.",
+    "technologies.MyBatis":"MyBatis의 사용 버전을 확인해 주세요.",
+    "security_requirements":"프로젝트 보안 요구사항을 확인해 주세요.",
+    "constraints":"라이브러리 추가 등 변경 제약(없으면 없음)을 확인해 주세요.",
+    "standard_document":"적용 기준 문서를 확인해 주세요.",
+    "standard_edition":"적용 기준의 판본 또는 적용 시점을 확인해 주세요."
+  },
+  "finding_questions": {
+    "binding_context":"치환 대상이 값 매개변수인지, 컬럼·테이블 등 식별자인지 확인해 주세요.",
+    "parameter_type":"바인딩 대상의 Java 파라미터 타입을 확인해 주세요.",
+    "identifier_policy":"동적 식별자의 허용 목록과 처리 정책을 확인해 주세요. 값 바인딩 적용 가능성을 확정하지 않습니다."
+  },
+  "disclaimer": "서류의 누락·일관성 검사이며 보안 안전성이나 법적 적합성을 보장하지 않습니다.",
+  "rules": [
+    {"id":"environment","label":"프로젝트 환경·적용 기준","screen":"environment","fix":"기술 버전·요구사항·제약·적용 기준을 확인하세요."},
+    {"id":"finding","label":"최초 지적사항","screen":"finding","fix":"지적사항과 원본 코드·버전을 입력하세요."},
+    {"id":"proposal","label":"수정 이유·적용 조건·수정안","screen":"proposal","fix":"근거·적용 조건과 재검사 항목을 포함한 수정안을 등록하세요."},
+    {"id":"proposal_current","label":"현재 환경·지적사항에 대한 수정안","screen":"proposal","fix":"바뀐 환경 또는 지적사항을 반영해 수정안을 다시 등록하세요."},
+    {"id":"sources","label":"공식 근거·원문 위치","screen":"sources","fix":"검색한 근거의 문서명·판본·항목과 PDF 페이지 또는 절·출처를 확인하세요."},
+    {"id":"semantic","label":"원문과 수정 주장 사이의 근거 적합성","screen":"sources","fix":"해당 원문이 적용 이유를 뒷받침하는지 담당자가 별도로 검토하세요."},
+    {"id":"actual","label":"실제 수정 코드·버전·해시","screen":"actual","fix":"실제 적용한 코드와 버전·변경 내용을 등록하세요."},
+    {"id":"actual_current","label":"현재 수정안에 대한 실제 수정","screen":"actual","fix":"환경·지적사항·수정안 변경을 실제 코드에 반영하고 새 버전으로 등록하세요."},
+    {"id":"retest","label":"재검사 수행 기록·증빙","screen":"retest","fix":"재검사 주체·도구·규칙 버전·시각·결과와 증빙을 등록하세요."},
+    {"id":"retest_target","label":"재검사 대상 버전·해시 일치","screen":"retest","fix":"현재 코드 버전·해시를 대상으로 다시 검사하고 증빙을 등록하세요."},
+    {"id":"provenance","label":"재검사 증빙의 수행 구분","screen":"retest","fix":"사용자 제공 증빙은 미검증으로 유지됩니다. 현재 자동 재검사 도구는 연결 전입니다."},
+    {"id":"completed","label":"조치 완료 기재의 일관성","screen":"actual","fix":"재검사 미실시·실패·미검증 상태에서 조치 완료로 확정하지 마세요."},
+    {"id":"approval","label":"검토자·현재 내용에 대한 승인","screen":"approval","fix":"현재 버전을 승인 정책에 맞는 담당자가 검토·승인해야 합니다."},
+    {"id":"unknowns","label":"수정안의 미확인 사항","screen":"proposal","fix":"남은 미확인 사항을 확인하거나 미완료로 명시하세요."}
+  ]
+}
